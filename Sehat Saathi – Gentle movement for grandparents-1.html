@@ -1,0 +1,1705 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sehat Saathi Pro – Daily Wellness for Grandparents</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== 1. DESIGN SYSTEM & TOKENS ===== */
+:root {
+  --bg: #f3f6f2;
+  --surface: #ffffff;
+  --surface-alt: #eaf1e8;
+  --fg: #10261e;
+  --muted: #466155;
+  --pri: #176b45;
+  --pri-hover: #125637;
+  --pri-soft: #e0f2e8;
+  --priT: #ffffff;
+  --gold: #f0b400;
+  --gold-soft: #fff5cc;
+  --goldT: #10261e;
+  --blue: #0e6ba8;
+  --blue-soft: #e3f3ff;
+  --red: #be1e2d;
+  --red-soft: #fdebec;
+  --redT: #ffffff;
+  --line: #d4e0d8;
+  --line-strong: #1b3c2f;
+  --shadow-sm: 0 2px 8px rgba(16, 38, 30, 0.06);
+  --shadow-md: 0 6px 20px rgba(16, 38, 30, 0.09);
+  --shadow-btn: 0 4px 0 rgba(16, 38, 30, 0.14);
+  --radius: 22px;
+  --radius-sm: 14px;
+  --scale: 1;
+  --nav-h: 78px;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0b1712;
+  --surface: #142820;
+  --surface-alt: #1c352b;
+  --fg: #f2f8f5;
+  --muted: #a8c4b7;
+  --pri: #4bd188;
+  --pri-hover: #38b873;
+  --pri-soft: #173d2a;
+  --priT: #0b1712;
+  --gold: #f7c52b;
+  --gold-soft: #382f0e;
+  --goldT: #0b1712;
+  --blue: #5cb8f2;
+  --blue-soft: #12344a;
+  --red: #ff6b78;
+  --red-soft: #3d181c;
+  --redT: #0b1712;
+  --line: #274a3c;
+  --line-strong: #b4d4c5;
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-btn: 0 4px 0 rgba(0, 0, 0, 0.35);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { font-size: calc(16px * var(--scale)); scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 1.15rem/1.45 "Atkinson Hyperlegible", "Noto Sans Devanagari", system-ui, sans-serif;
+  padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 18px);
+  min-height: 100vh;
+}
+
+/* App Shell */
+.app-header {
+  position: sticky; top: 0; z-index: 30;
+  background: rgba(243, 246, 242, 0.9);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1.5px solid var(--line);
+  padding: calc(env(safe-area-inset-top, 0px) + 10px) 16px 10px;
+}
+:root[data-theme="dark"] .app-header { background: rgba(11, 23, 18, 0.9); }
+.header-inner {
+  max-width: 680px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.25rem; }
+.brand-badge {
+  width: 40px; height: 40px; border-radius: 12px;
+  background: var(--pri); color: var(--priT);
+  display: grid; place-items: center; font-size: 1.3rem;
+}
+.header-actions { display: flex; gap: 6px; }
+.chip-btn {
+  border: 2px solid var(--line); background: var(--surface); color: var(--fg);
+  border-radius: 999px; padding: 6px 12px; font: 700 0.95rem/1 inherit;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+  transition: transform 0.1s, background 0.15s;
+}
+.chip-btn:active { transform: scale(0.94); }
+
+#app { max-width: 680px; margin: 0 auto; padding: 16px; }
+.view { animation: slideUp 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes slideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .view, .breath-circle, .demo-emoji { animation: none !important; } }
+
+/* Typography */
+h1 { font-size: 1.7rem; line-height: 1.25; margin: 4px 0 8px; }
+h2 { font-size: 1.3rem; line-height: 1.3; margin: 18px 0 10px; display: flex; align-items: center; gap: 8px; }
+.sub { color: var(--muted); font-size: 1rem; margin: 0 0 12px; }
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
+}
+.hero-card {
+  background: linear-gradient(135deg, var(--pri) 0%, #0f4c31 100%);
+  color: #ffffff;
+  border: none;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+:root[data-theme="dark"] .hero-card {
+  background: linear-gradient(135deg, #1d573a 0%, #103322 100%);
+  border: 2px solid var(--pri);
+}
+.hero-card .sub { color: rgba(255,255,255,0.88); }
+.hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.progress-ring-wrap {
+  width: 78px; height: 78px; flex-shrink: 0;
+  position: relative; display: grid; place-items: center;
+}
+.progress-ring-wrap svg { transform: rotate(-90deg); width: 78px; height: 78px; }
+.ring-val { position: absolute; font-weight: 700; font-size: 1.05rem; color: #fff; }
+
+/* Buttons */
+.btn {
+  width: 100%; min-height: 60px; padding: 12px 18px;
+  border-radius: 16px; border: 2px solid var(--line-strong);
+  background: var(--surface); color: var(--fg);
+  font: 700 1.2rem/1.25 inherit; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  box-shadow: var(--shadow-btn); text-decoration: none;
+  transition: transform 0.1s, box-shadow 0.1s, filter 0.15s;
+}
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,0.2); }
+.btn.pri { background: var(--pri); color: var(--priT); border-color: var(--pri); }
+.btn.gold { background: var(--gold); color: var(--goldT); border-color: #c99600; }
+.btn.red { background: var(--red); color: var(--redT); border-color: var(--red); }
+.btn.soft { background: var(--pri-soft); color: var(--fg); border-color: var(--pri); box-shadow: none; }
+.btn.sm { min-height: 46px; padding: 8px 14px; font-size: 1rem; border-radius: 12px; box-shadow: none; }
+.btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.btn-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+/* Quick Action Tiles */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+.tile {
+  background: var(--surface); border: 2px solid var(--line);
+  border-radius: var(--radius); padding: 16px 14px; text-align: left;
+  cursor: pointer; box-shadow: var(--shadow-sm);
+  display: flex; flex-direction: column; gap: 6px;
+  font: inherit; color: var(--fg);
+  transition: transform 0.12s, border-color 0.15s;
+}
+.tile:active { transform: scale(0.97); }
+.tile:hover { border-color: var(--pri); }
+.tile-ico {
+  width: 48px; height: 48px; border-radius: 14px;
+  display: grid; place-items: center; font-size: 1.6rem;
+}
+.tile b { font-size: 1.15rem; }
+.tile small { color: var(--muted); font-size: 0.92rem; }
+
+/* Pills & Tags */
+.pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; scrollbar-width: none; }
+.pills::-webkit-scrollbar { display: none; }
+.pill {
+  flex: 0 0 auto; border: 2px solid var(--line); background: var(--surface);
+  color: var(--fg); border-radius: 999px; padding: 8px 16px;
+  font: 700 0.98rem/1 inherit; cursor: pointer;
+}
+.pill.active { background: var(--pri); color: var(--priT); border-color: var(--pri); }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 10px; border-radius: 999px; font-size: 0.85rem; font-weight: 700;
+  background: var(--pri-soft); color: var(--pri);
+}
+:root[data-theme="dark"] .badge { color: var(--fg); }
+.badge.done { background: var(--pri); color: var(--priT); }
+.badge.gold { background: var(--gold-soft); color: var(--goldT); }
+.badge.red { background: var(--red-soft); color: var(--red); }
+
+/* Exercise List Row */
+.ex-item {
+  display: flex; align-items: center; gap: 14px;
+  background: var(--surface); border: 2px solid var(--line);
+  border-radius: 18px; padding: 14px; margin-bottom: 10px;
+  cursor: pointer; text-align: left; width: 100%; font: inherit; color: var(--fg);
+  box-shadow: var(--shadow-sm);
+}
+.ex-item:hover { border-color: var(--pri); }
+.ex-ico {
+  width: 58px; height: 58px; border-radius: 16px;
+  background: var(--surface-alt); display: grid; place-items: center;
+  font-size: 2rem; flex-shrink: 0;
+}
+.ex-info { flex: 1; min-width: 0; }
+.ex-info b { display: block; font-size: 1.15rem; margin-bottom: 2px; }
+.ex-info small { color: var(--muted); font-size: 0.92rem; }
+
+/* Medicine Row */
+.med-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 0; border-bottom: 1.5px dashed var(--line);
+}
+.med-item:last-child { border-bottom: none; padding-bottom: 0; }
+.med-check {
+  width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
+  border: 2.5px solid var(--line-strong); background: var(--surface);
+  display: grid; place-items: center; font-size: 1.4rem; cursor: pointer;
+}
+.med-check.on { background: var(--pri); border-color: var(--pri); color: var(--priT); }
+
+/* Progress Bar */
+.prog-track { height: 12px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; margin: 10px 0; }
+.prog-bar { height: 100%; background: var(--pri); border-radius: 999px; transition: width 0.35s ease; }
+
+/* Breathing Visual */
+.breath-stage { display: flex; flex-direction: column; align-items: center; padding: 20px 10px; }
+.breath-circle {
+  width: 190px; height: 190px; border-radius: 50%;
+  background: radial-gradient(circle, var(--pri-soft) 0%, var(--pri) 100%);
+  display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 1.8rem;
+  box-shadow: 0 0 0 12px rgba(23, 107, 69, 0.14);
+  transition: transform 1s ease-in-out;
+}
+.breath-label { font-size: 1.45rem; font-weight: 700; margin-top: 18px; }
+
+/* Water Cups */
+.cups { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin-top: 10px; }
+.cup {
+  aspect-ratio: 1; border-radius: 12px; border: 2px solid var(--line);
+  background: var(--surface-alt); font-size: 1.25rem;
+  display: grid; place-items: center; cursor: pointer; padding: 0;
+}
+.cup.full { background: var(--blue-soft); border-color: var(--blue); }
+
+/* Week Chart */
+.week-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 10px; }
+.day-col { text-align: center; }
+.day-bar-wrap {
+  height: 76px; background: var(--surface-alt); border-radius: 10px;
+  display: flex; align-items: flex-end; justify-content: center; padding: 4px;
+}
+.day-bar { width: 100%; border-radius: 7px; background: var(--pri); min-height: 4px; transition: height 0.3s; }
+.day-lbl { font-size: 0.85rem; font-weight: 700; margin-top: 6px; color: var(--muted); }
+.day-lbl.today { color: var(--pri); }
+
+/* Inputs & Modals */
+label { display: block; font-weight: 700; font-size: 1rem; margin: 12px 0 6px; }
+input, select {
+  width: 100%; padding: 12px 14px; border-radius: 14px;
+  border: 2px solid var(--line); background: var(--bg); color: var(--fg);
+  font: inherit; font-size: 1.1rem;
+}
+input:focus, select:focus { outline: none; border-color: var(--pri); }
+
+.demo-box {
+  height: 160px; border-radius: 20px; background: var(--surface-alt);
+  border: 2px solid var(--line); display: grid; place-items: center; margin: 10px 0;
+}
+.demo-emoji { font-size: 5rem; animation: bob 3s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-10px) scale(1.06); } }
+
+.warn-box {
+  background: var(--gold-soft); border: 2px solid var(--gold);
+  border-radius: 16px; padding: 14px; font-size: 1rem; margin: 12px 0;
+}
+.stop-box {
+  background: var(--red); color: var(--redT);
+  border-radius: 22px; padding: 22px; margin: 14px 0;
+}
+
+/* Bottom Navigation Bar */
+.bottom-nav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  height: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--surface);
+  border-top: 2px solid var(--line);
+  display: grid; grid-template-columns: repeat(6, 1fr);
+  box-shadow: 0 -4px 16px rgba(0,0,0,0.06);
+}
+.nav-btn {
+  border: none; background: transparent; color: var(--muted);
+  font: 700 0.78rem/1.1 inherit;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  cursor: pointer; padding: 6px 2px;
+}
+.nav-btn .nico { font-size: 1.5rem; }
+.nav-btn.active { color: var(--pri); }
+.nav-btn.active .nico { transform: scale(1.12); }
+
+/* Toast Notification */
+#toast {
+  position: fixed; left: 50%; bottom: calc(var(--nav-h) + 18px);
+  transform: translateX(-50%) translateY(20px);
+  background: var(--line-strong); color: var(--bg);
+  padding: 10px 20px; border-radius: 999px; font-weight: 700; font-size: 1rem;
+  opacity: 0; pointer-events: none; transition: all 0.25s; z-index: 60;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Print Summary */
+@media print {
+  .app-header, .bottom-nav, .no-print { display: none !important; }
+  body { background: #fff; color: #000; padding: 0; }
+  .card { box-shadow: none; border: 1px solid #999; break-inside: avoid; }
+}
+.disc { font-size: 0.86rem; color: var(--muted); margin-top: 18px; padding-top: 12px; border-top: 1.5px dashed var(--line); }
+.hc{--bg:#000;--surface:#000;--surface-alt:#000;--fg:#fff;--muted:#fff;--line:#fff;--line-strong:#fff;--pri:#ffe600;--priT:#000;--pri-soft:#000;--gold-soft:#000;--blue-soft:#000;--red-soft:#000}
+.hc .app-header{background:#000}
+summary{cursor:pointer;min-height:44px}
+.ic{width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
+.bars{display:flex;gap:8px;align-items:flex-end;text-align:center}.bars div{flex:1}.bars i{display:block;background:var(--pri);border-radius:6px 6px 0 0}.bars span{display:block;font-size:.8rem}
+#due{margin:8px}
+.hc .hero-card{background:#000;border:2px solid #fff}.hc .hero-card *{color:#fff;background:transparent}
+.btn{font-family:inherit;font-weight:700;font-size:1.2rem}
+canvas{width:100%;border-radius:12px;margin-bottom:8px}
+#catch,.swipe{touch-action:none}
+.grid.two{grid-template-columns:1fr 1fr}.grid.four{grid-template-columns:repeat(4,1fr)}
+.cell{aspect-ratio:1;display:grid;place-items:center;border-radius:10px;color:#10261e;font-weight:700}
+.pat{min-height:100px;border:0;border-radius:16px;color:#fff;font:700 1.1rem sans-serif;opacity:.45}
+.swipe,canvas{user-select:none;-webkit-user-select:none;cursor:pointer}
+/* ===== Visual polish ===== */
+body:not(.hc){background:linear-gradient(170deg,var(--pri-soft),var(--bg) 35%,var(--blue-soft)) fixed}
+body:not(.hc) .card{border:0;box-shadow:0 10px 30px rgba(14,70,60,.12)}
+body:not(.hc) .hero-card{background:linear-gradient(135deg,#0f6b4f,#0e6ba8)}
+.nav-btn.active{color:var(--pri);background:var(--pri-soft);border-radius:16px}
+.nav-btn{margin:6px 3px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile-g{border:0;border-radius:24px;min-height:120px;padding:14px;color:#fff;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;font-family:inherit;font-weight:700;font-size:1.1rem;background:linear-gradient(140deg,hsl(var(--h),70%,38%),hsl(calc(var(--h) + 35),75%,28%));box-shadow:0 8px 20px rgba(0,0,0,.18);transition:transform .15s}
+.tile-g:hover{transform:translateY(-3px)}
+.tile-g .ic{width:2.2rem;height:2.2rem}
+.hc .tile-g{background:#000;border:2px solid #fff}
+/* ===== Whole-site polish ===== */
+body:not(.hc) .view>h1{background:linear-gradient(135deg,#0f6b4f,#0e6ba8);color:#fff;padding:26px 22px;border-radius:24px;box-shadow:0 10px 26px rgba(14,70,60,.22)}
+body:not(.hc) .btn{border-width:1px;border-color:var(--line);box-shadow:0 4px 12px rgba(14,70,60,.12)}
+body:not(.hc) .btn.pri{background:linear-gradient(135deg,#17764c,#0e6ba8);color:#fff;border:0}
+body:not(.hc) .ex-item{border:0;box-shadow:0 6px 18px rgba(14,70,60,.1)}
+.btn,.ex-item,.tile{transition:transform .15s}.btn:hover,.ex-item:hover,.tile:hover{transform:translateY(-2px)}
+details summary{padding:8px 0}
+@media (min-width:900px){
+ body{padding-bottom:30px;padding-left:220px}
+ .bottom-nav{top:0;right:auto;width:220px;height:100%;display:flex;flex-direction:column;gap:6px;padding:24px 14px;border-top:0;border-right:1px solid var(--line)}
+ .nav-btn{flex-direction:row;justify-content:flex-start;gap:14px;font-size:1.05rem;padding:14px;margin:0}
+ .header-inner,#app{max-width:1040px}
+ .view[data-cols]{columns:2;column-gap:20px}
+ .view[data-cols]>*{break-inside:avoid}
+ .view[data-cols]>h1,.view[data-cols]>.disc{column-span:all}
+ .view[data-cols]>h2{break-after:avoid}
+ .tiles{grid-template-columns:repeat(4,1fr)}
+ .view:has(canvas),.view:has(#g2048),.view:has(#slide),.view:has(#game),.view:has(#xo),.view:has(#num){max-width:560px;margin:auto}
+}
+.stage{perspective:800px;height:380px}#body3d{position:relative;width:220px;height:370px;margin:auto;transform-style:preserve-3d;transition:transform .8s}.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}.face.back{transform:rotateY(180deg)}.face i{position:absolute;background:var(--line);border-radius:18px}.spot{position:absolute;min-height:32px;border:2px solid var(--pri);border-radius:16px;background:var(--surface);color:var(--fg);font:700 .8rem sans-serif;cursor:pointer}.spot.on{background:var(--red);color:var(--redT);border-color:var(--red)}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-badge">🌿</div>
+      <span id="hdrTitle">Sehat Saathi</span>
+    </div>
+    <div class="header-actions">
+      <button class="chip-btn" onclick="toggleLang()" id="langBtn">हिंदी</button>
+      <button class="chip-btn" onclick="toggleVoice()" id="voiceBtn" aria-label="Voice on or off">🔊</button>
+      <button class="chip-btn" onclick="cycleSize()" title="Text Size">A+</button>
+      <button class="chip-btn" onclick="toggleTheme()" id="themeBtn" aria-label="Light or dark mode">🌙</button>
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<nav class="bottom-nav" id="bnav"></nav>
+<div id="toast"></div>
+
+<script>
+/* ===== 1. BILINGUAL DICTIONARY ===== */
+var T = {
+  appName: ["Sehat Saathi", "सेहत साथी"],
+  greetM: ["Good Morning", "सुप्रभात"], greetA: ["Good Afternoon", "नमस्ते"], greetE: ["Good Evening", "शुभ संध्या"],
+  navHome: ["Home", "होम"], navEx: ["Move", "कसरत"], navHealth: ["Health", "सेहत"], navProg: ["Progress", "प्रगति"], navHelp: ["SOS", "मदद"],
+  todayGoal: ["Today's Wellness Goal", "आज का स्वास्थ्य लक्ष्य"],
+  goalSub: ["Stay gentle, stay consistent", "धीरे-धीरे और नियमित रहें"],
+  streak: ["day streak", "दिन लगातार"],
+  painCheck: ["Pain Check", "दर्द जाँच"], painSub: ["Find safe moves", "सुरक्षित कसरत चुनें"],
+  guidedBreath: ["Breathing", "गहरी साँस"], breathSub: ["Calm 4-4-6 guide", "शांत 4-4-6 अभ्यास"],
+  meds: ["Medicines", "दवाइयाँ"], medsSub: ["Daily checklist", "दैनिक सूची"],
+  water: ["Water", "पानी"], glasses: ["glasses", "गिलास"],
+  todaysPlan: ["Your Routine", "आज का अभ्यास"],
+  all: ["All", "सभी"], neck: ["Neck", "गर्दन"], shoulder: ["Shoulder", "कंधा"], back: ["Back", "कमर"], knee: ["Knee", "घुटना"], hands: ["Hands", "हाथ"], other: ["Other", "अन्य"],
+  startEx: ["Start", "शुरू"], done: ["Done", "हो गया"], easy: ["Easy", "आसान"],
+  step: ["Step", "स्टेप"], listen: ["Listen", "सुनें"], next: ["Next Step", "अगला स्टेप"], finish: ["Complete Exercise ✅", "कसरत पूरी हुई ✅"],
+  timerStart: ["Start Timer", "टाइमर शुरू"], timerStop: ["Stop", "रोकें"], timeUp: ["Time is up!", "समय पूरा हुआ!"],
+  avoid: ["Avoid:", "ध्यान रखें:"], stopPain: ["Stop immediately if you feel pain.", "दर्द हो तो तुरंत रुकें।"],
+  backBtn: ["Back", "वापस"],
+  wherePain: ["Where is the discomfort?", "कहाँ तकलीफ़ है?"],
+  howStrong: ["How strong is it?", "तकलीफ़ कितनी है?"],
+  mild: ["🙂 Mild", "🙂 हल्की"], mod: ["😐 Medium", "😐 ठीक-ठाक"], sev: ["😣 Very Strong", "😣 बहुत तेज़"],
+  sinceWhen: ["Since when?", "कब से है?"],
+  d1: ["Today", "आज से"], d2: ["A few days", "कुछ दिनों से"], d3: ["A few weeks", "कुछ हफ़्तों से"], d4: ["A long time", "बहुत समय से"],
+  safetyQ: ["Safety Check", "सुरक्षा जाँच"], yes: ["Yes", "हाँ"], no: ["No", "नहीं"],
+  stop1: ["Please do not exercise right now.", "कृपया अभी कसरत न करें।"],
+  stop2: ["Your symptoms may need a doctor's attention. Please consult a doctor or healthcare worker.", "आपके लक्षणों पर डॉक्टर की सलाह ज़रूरी हो सकती है। कृपया डॉक्टर से संपर्क करें।"],
+  stop3: ["If you have chest pain or trouble breathing, call 112 right now.", "सीने में दर्द या साँस की तकलीफ़ हो तो अभी 112 पर फ़ोन करें।"],
+  recTitle: ["Safe Exercises For You", "आपके लिए सुरक्षित कसरतें"],
+  modNote: ["Discomfort is medium. Go very slowly. See a doctor if it persists.", "तकलीफ़ ठीक-ठाक है। बहुत धीरे करें। आराम न मिले तो डॉक्टर को दिखाएँ।"],
+  longNote: ["Since this has lasted a long time, please also discuss it with a doctor.", "यह बहुत समय से है, कृपया डॉक्टर से भी सलाह लें।"],
+  wellDone: ["Well Done!", "शाबाश!"], completedMsg: ["You completed today's gentle movement.", "आपने आज का हल्का अभ्यास पूरा किया।"],
+  feelNow: ["How do you feel now?", "अब कैसा महसूस हो रहा है?"],
+  better: ["😊 Better", "😊 बेहतर"], same: ["😐 Same", "😐 पहले जैसा"], tired: ["😮‍💨 Tired", "😮‍💨 थकान"],
+  addMed: ["Add Medicine Reminder", "दवा रिमाइंडर जोड़ें"], medName: ["Medicine name", "दवा का नाम"], medTime: ["Time slot", "समय"],
+  morning: ["Morning", "सुबह"], afternoon: ["Afternoon", "दोपहर"], evening: ["Evening", "शाम"], night: ["Night", "रात"],
+  addBtn: ["+ Add", "+ जोड़ें"], noMeds: ["No medicines added yet.", "अभी कोई दवा नहीं जोड़ी गई है।"],
+  bpTitle: ["Blood Pressure & Sugar Log", "ब्लड प्रेशर व शुगर लॉग"],
+  bpLbl: ["BP (e.g. 120/80)", "बीपी (जैसे 120/80)"], sugarLbl: ["Sugar mg/dL (optional)", "शुगर mg/dL (वैकल्पिक)"],
+  saveLog: ["Save Reading", "रीडिंग सहेजें"], recentLogs: ["Recent Readings", "हाल की रीडिंग"],
+  weekTitle: ["7-Day Activity", "पिछले 7 दिन"], totalEx: ["Exercises Done", "कुल कसरतें"], avgWater: ["Today's Water", "आज पानी"],
+  moodHist: ["Recent Check-ins", "हाल के अनुभव"], printBtn: ["Print Doctor Summary", "डॉक्टर के लिए प्रिंट करें"],
+  resetBtn: ["Reset All Data", "सारा डेटा हटाएँ"],
+  sosTitle: ["Emergency & Contacts", "आपातकाल व संपर्क"],
+  call112: ["Call Emergency (112)", "आपातकाल फ़ोन (112)"],
+  famName: ["Family Member Name", "परिवार के सदस्य का नाम"], famNum: ["Family Phone", "परिवार का फ़ोन"],
+  docName: ["Doctor Name", "डॉक्टर का नाम"], docNum: ["Doctor Phone", "डॉक्टर का फ़ोन"],
+  call: ["Call", "फ़ोन करें"],
+  medWarn: ["Always consult a qualified doctor or pharmacist before taking any medicine or antibiotics.", "कोई भी दवा या एंटीबायोटिक लेने से पहले हमेशा डॉक्टर या फ़ार्मासिस्ट से सलाह लें।"],
+  breathIn: ["Breathe In Slowly", "धीरे से साँस अंदर लें"], breathHold: ["Hold Gently", "आराम से रोकें"], breathOut: ["Breathe Out Slowly", "धीरे से साँस छोड़ें"],
+  breathReady: ["Tap Start to begin", "शुरू करने के लिए दबाएँ"],
+  disc: ["Sehat Saathi provides general wellness tracking and gentle movement information. It does not diagnose medical conditions or replace a doctor.", "सेहत साथी सामान्य स्वास्थ्य ट्रैकिंग व हल्की कसरत की जानकारी देता है। यह बीमारी की जाँच नहीं करता और डॉक्टर का विकल्प नहीं है।"]
+};
+
+var Q = [
+  ["Did you recently fall or hurt yourself?", "क्या हाल में आप गिरे या चोट लगी?"],
+  ["Is there a lot of swelling?", "क्या बहुत ज़्यादा सूजन है?"],
+  ["Did the pain start suddenly and very strongly?", "क्या अचानक बहुत तेज़ दर्द हुआ?"],
+  ["Do you feel numbness or weakness?", "क्या सुन्नपन या कमज़ोरी महसूस हो रही है?"],
+  ["Do you have fever along with the pain?", "क्या दर्द के साथ बुखार है?"],
+  ["Do you have chest pain or trouble breathing?", "क्या सीने में दर्द या साँस लेने में तकलीफ़ है?"]
+];
+
+/* ===== 2. EXERCISE LIBRARY (10 Gentle Seated Moves) ===== */
+var EX = [
+  { id:"nt", a:["neck"], e:"🙆", sec:5, cal:"2 min",
+    en:{ n:"Neck Side Tilt", r:"5 each side", st:["Sit tall on a sturdy chair with shoulders relaxed.","Slowly tilt your right ear toward your right shoulder. Hold 5 counts.","Return to center and repeat on the left side. Do 5 times each."], av:"Do not jerk or force your neck." },
+    hi:{ n:"गर्दन झुकाना", r:"हर तरफ़ 5 बार", st:["मज़बूत कुर्सी पर सीधे बैठें, कंधे ढीले रखें।","दाहिना कान धीरे से दाहिने कंधे की ओर झुकाएँ। 5 गिनती रुकें।","बीच में आएँ और बाईं ओर करें। हर तरफ़ 5 बार।"], av:"झटका न दें, ज़ोर न लगाएँ।" } },
+  { id:"sr", a:["shoulder","neck"], e:"🤷", sec:10, cal:"2 min",
+    en:{ n:"Shoulder Rolls", r:"8 rolls", st:["Sit tall with hands resting lightly on your thighs.","Lift both shoulders up toward your ears, then roll slowly back.","Do 8 slow rolls backward, then 8 forward."], av:"Go slowly, do not roll fast." },
+    hi:{ n:"कंधे घुमाना", r:"8 बार", st:["सीधे बैठें, हाथ जाँघों पर रखें।","कंधों को कानों की ओर उठाएँ, फिर धीरे से पीछे घुमाएँ।","8 बार पीछे, फिर 8 बार आगे घुमाएँ।"], av:"तेज़ न घुमाएँ।" } },
+  { id:"ar", a:["shoulder","other"], e:"🙌", sec:8, cal:"3 min",
+    en:{ n:"Gentle Arm Raise", r:"6 times", st:["Sit tall with your arms resting by your sides.","Inhale and slowly raise both arms only as high as feels comfortable.","Exhale and lower them smoothly. Repeat 6 times."], av:"Do not lift into pain." },
+    hi:{ n:"हाथ ऊपर उठाना", r:"6 बार", st:["सीधे बैठें, हाथ बगल में रखें।","साँस लेते हुए दोनों हाथ धीरे से उतना ही उठाएँ जितना आराम लगे।","साँस छोड़ते हुए नीचे लाएँ। 6 बार करें।"], av:"दर्द तक न उठाएँ।" } },
+  { id:"bt", a:["back"], e:"🧘", sec:5, cal:"3 min",
+    en:{ n:"Seated Gentle Twist", r:"3 each side", st:["Sit tall with both feet flat on the floor.","Exhale and gently turn right, holding the side of the chair for 5 counts.","Return to center and turn left. Repeat 3 times each side."], av:"Do not twist far or fast." },
+    hi:{ n:"बैठे-बैठे कमर घुमाना", r:"हर तरफ़ 3 बार", st:["सीधे बैठें, पैर ज़मीन पर रखें।","साँस छोड़ते हुए धीरे से दाईं ओर मुड़ें। 5 गिनती रुकें।","वापस आएँ, फिर बाईं ओर। हर तरफ़ 3 बार।"], av:"ज़्यादा या तेज़ न मुड़ें।" } },
+  { id:"cc", a:["back","neck"], e:"🐈", sec:6, cal:"2 min",
+    en:{ n:"Seated Cat-Cow", r:"6 breaths", st:["Sit near the front of a sturdy chair, hands on knees.","Inhale, gently arch your chest forward and look slightly up.","Exhale, softly round your back and tuck your chin. Repeat 6 times."], av:"Move within a comfortable range." },
+    hi:{ n:"बैठे-बैठे रीढ़ स्ट्रेच", r:"6 बार", st:["कुर्सी पर आगे की ओर सीधे बैठें, हाथ घुटनों पर रखें।","साँस अंदर लेते हुए सीना हल्का आगे निकालें।","साँस छोड़ते हुए पीठ हल्की गोल करें। 6 बार दोहराएँ।"], av:"आरामदायक सीमा में ही करें।" } },
+  { id:"ks", a:["knee"], e:"🦵", sec:5, cal:"3 min",
+    en:{ n:"Seated Knee Straighten", r:"8 each leg", st:["Sit back comfortably in a sturdy chair.","Slowly straighten one leg in front of you. Hold for 5 counts.","Lower gently. Do 8 times, then switch legs."], av:"Do not lock the knee hard." },
+    hi:{ n:"घुटना सीधा करना", r:"हर पैर 8 बार", st:["मज़बूत कुर्सी पर पीछे टिककर बैठें।","एक पैर धीरे से आगे सीधा करें। 5 गिनती रुकें।","धीरे से नीचे लाएँ। 8 बार, फिर दूसरा पैर।"], av:"घुटना कसकर न तानें।" } },
+  { id:"hs", a:["knee","back"], e:"🪑", sec:8, cal:"2 min",
+    en:{ n:"Seated Heel Slide", r:"6 each leg", st:["Sit tall with feet flat on the floor.","Slowly slide one heel forward until your leg feels gently stretched.","Hold 5 counts, then slide it back. Repeat 6 times each leg."], av:"Keep your foot on the floor." },
+    hi:{ n:"एड़ी खिसकाना", r:"हर पैर 6 बार", st:["सीधे बैठें, पैर ज़मीन पर रखें।","एक एड़ी धीरे से ज़मीन पर आगे खिसकाएँ।","5 गिनती रुकें, फिर वापस लाएँ। हर पैर 6 बार।"], av:"पैर ज़मीन पर ही रखें।" } },
+  { id:"ac", a:["knee","other"], e:"🦶", sec:10, cal:"2 min",
+    en:{ n:"Ankle Circles", r:"8 each foot", st:["Sit comfortably and lift one foot slightly off the floor.","Draw slow circles with your toes clockwise 8 times.","Switch direction for 8 circles, then switch feet."], av:"Do not lift your leg high." },
+    hi:{ n:"टखना घुमाना", r:"हर पैर 8 बार", st:["आराम से बैठें और एक पैर थोड़ा उठाएँ।","पंजे से घड़ी की दिशा में 8 बार गोल घुमाएँ।","उलटी दिशा में 8 बार, फिर दूसरा पैर।"], av:"पैर ज़्यादा ऊँचा न उठाएँ।" } },
+  { id:"wc", a:["hands","other"], e:"🤲", sec:10, cal:"2 min",
+    en:{ n:"Wrist & Finger Stretch", r:"6 cycles", st:["Rest forearms comfortably on your thighs.","Spread fingers wide gently, then curl into a loose fist.","Circle both wrists slowly 6 times each way."], av:"Do not squeeze tightly." },
+    hi:{ n:"कलाई व उंगली व्यायाम", r:"6 बार", st:["बाँहें आराम से जाँघों पर रखें।","धीरे से उंगलियाँ खोलें, फिर हल्की मुट्ठी बनाएँ।","दोनों कलाइयाँ 6 बार दोनों तरफ़ घुमाएँ।"], av:"ज़ोर से न दबाएँ।" } },
+  { id:"br", a:["neck","shoulder","back","knee","hands","other"], e:"🌬️", sec:6, cal:"2 min",
+    en:{ n:"Slow Deep Breathing", r:"6 breaths", st:["Sit comfortably with one hand on your belly.","Inhale slowly through your nose for 4 counts.","Exhale gently through your mouth for 6 counts. Repeat 6 times."], av:"If dizzy, breathe normally." },
+    hi:{ n:"गहरी साँस", r:"6 बार", st:["आराम से बैठें, एक हाथ पेट पर रखें।","नाक से धीरे से 4 गिनती तक साँस भरें।","मुँह से 6 गिनती तक छोड़ें। 6 बार करें।"], av:"चक्कर आए तो सामान्य साँस लें।" } }
+];
+
+/* ===== 3. STATE & STORAGE ===== */
+var state = {
+  lang: "en", voice: true, tab: "home", screen: null, filter: "all",
+  hist: [], flow: {}, stepIdx: 0, activeEx: null
+};
+var TMR = null, TSEC = 0, BTMR = null;
+
+function store(k, v) {
+  try {
+    if (v === undefined) { var r = localStorage.getItem("ss_" + k); return r ? JSON.parse(r) : null; }
+    localStorage.setItem("ss_" + k, JSON.stringify(v));
+  } catch (e) { return null; }
+}
+function dk(d) {
+  d = d || new Date();
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
+function t(k) { return T[k][state.lang === "en" ? 0 : 1]; }
+
+/* Init preferences */
+(function () {
+  var saved = store("prefs");
+  if (saved) {
+    state.lang = saved.lang || "en";
+    state.voice = saved.voice !== false;
+    if (saved.theme) document.documentElement.setAttribute("data-theme", saved.theme);
+    if (saved.scale) document.documentElement.style.setProperty("--scale", saved.scale);
+  }
+})();
+function savePrefs() {
+  store("prefs", {
+    lang: state.lang, voice: state.voice,
+    theme: document.documentElement.getAttribute("data-theme") || "light",
+    scale: parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--scale")) || 1
+  });
+}
+
+function toast(msg) {
+  var el = document.getElementById("toast");
+  el.textContent = msg; el.classList.add("show");
+  setTimeout(function () { el.classList.remove("show"); }, 2200);
+}
+function speak(txt) {
+  try {
+    if (!state.voice || !window.speechSynthesis || !txt) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(txt);
+    u.lang = state.lang === "hi" ? "hi-IN" : "en-IN";
+    u.rate = 0.86;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function chime() {
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    var ctx = new AC(), o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "sine"; o.frequency.value = 528;
+    g.gain.setValueAtTime(0.08, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.55);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(); o.stop(ctx.currentTime + 0.6);
+  } catch (e) {}
+}
+function stopTimers() {
+  if (TMR) { clearInterval(TMR); TMR = null; }
+  if (BTMR) { clearInterval(BTMR); BTMR = null; }
+}
+
+/* Header Controls */
+function toggleLang() { state.lang = state.lang === "en" ? "hi" : "en"; document.documentElement.lang = state.lang; savePrefs(); render(); }
+function toggleVoice() { state.voice = !state.voice; if (!state.voice) try { speechSynthesis.cancel(); } catch (e) {} savePrefs(); render(); toast(state.voice ? "Voice ON" : "Voice OFF"); }
+function toggleTheme() {
+  var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", cur);
+  savePrefs(); render();
+}
+function cycleSize() {
+  var cur = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--scale")) || 1;
+  var next = cur < 1.05 ? 1.12 : cur < 1.18 ? 1.22 : 1;
+  document.documentElement.style.setProperty("--scale", next);
+  savePrefs(); toast("Text Size: " + Math.round(next * 100) + "%");
+}
+
+/* Navigation */
+function setTab(tab) { stopTimers(); state.tab = tab; state.screen = null; state.hist = []; render(); window.scrollTo(0, 0); }
+function openScreen(scr, data) {
+  stopTimers();
+  state.hist.push(state.screen);
+  state.screen = scr;
+  if (data) for (var k in data) state.flow[k] = data[k];
+  render(); window.scrollTo(0, 0);
+}
+function goBack() {
+  stopTimers();
+  state.screen = state.hist.pop() || null;
+  render(); window.scrollTo(0, 0);
+}
+
+/* Stats Helpers */
+function todayDone() { return (store("done") || {})[dk()] || []; }
+function calcStreak() {
+  var done = store("done") || {}, d = new Date(), s = 0;
+  for (var i = 0; i < 90; i++) {
+    if ((done[dk(d)] || []).length > 0) s++;
+    else if (i > 0) break;
+    d.setDate(d.getDate() - 1);
+  }
+  return s;
+}
+function totalExercises() {
+  var done = store("done") || {}, total = 0;
+  for (var k in done) total += (done[k] || []).length;
+  return total;
+}
+function getWater() { return (store("water") || {})[dk()] || 0; }
+function setWater(n) {
+  var w = store("water") || {}, cur = w[dk()] || 0;
+  w[dk()] = n === cur ? n - 1 : n;
+  store("water", w);
+  render();
+}
+function getMeds() { return store("meds") || [{ id: "m1", name: state.lang === "hi" ? "सुबह की दवा (उदाहरण)" : "Morning Vitamin (Example)", slot: "morning" }]; }
+function isMedTaken(id) { return ((store("medTaken") || {})[dk()] || []).indexOf(id) > -1; }
+function toggleMed(id) {
+  var mt = store("medTaken") || {}, arr = mt[dk()] || [], idx = arr.indexOf(id);
+  if (idx > -1) arr.splice(idx, 1); else { arr.push(id); chime(); }
+  mt[dk()] = arr; store("medTaken", mt); render();
+}
+function addMed() {
+  var nm = document.getElementById("medNameIn").value.trim();
+  var sl = document.getElementById("medSlotIn").value;
+  if (!nm) return;
+  var meds = getMeds();
+  meds.push({ id: "m" + Date.now(), name: nm, slot: sl });
+  store("meds", meds);
+  toast(state.lang === "hi" ? "दवा जोड़ी गई" : "Medicine added");
+  render();
+}
+function delMed(id) {
+  store("meds", getMeds().filter(function (m) { return m.id !== id; }));
+  render();
+}
+function saveVital() {
+  var bp = document.getElementById("bpIn").value.trim();
+  var sg = document.getElementById("sgIn").value.trim();
+  if (!bp && !sg) return;
+  var logs = store("vitals") || [];
+  logs.push({ date: dk(), bp: bp || "—", sg: sg || "—" });
+  store("vitals", logs.slice(-20));
+  toast(state.lang === "hi" ? "रीडिंग सहेजी गई" : "Reading saved");
+  render();
+}
+
+/* ===== 4. SCREENS & TABS ===== */
+function renderHeaderAndNav() {
+  document.getElementById("hdrTitle").textContent = t("appName");
+  document.getElementById("langBtn").textContent = state.lang === "en" ? "हिंदी" : "English";
+  document.getElementById("voiceBtn").textContent = state.voice ? "🔊" : "🔇";
+  document.getElementById("themeBtn").textContent = document.documentElement.getAttribute("data-theme") === "dark" ? "☀️" : "🌙";
+
+  var navs = [
+    ["home", "🏠", "navHome"],
+    ["exercises", "🧘", "navEx"],
+    ["health", "💊", "navHealth"],
+    ["progress", "📊", "navProg"],
+    ["help", "🆘", "navHelp"]
+  ];
+  document.getElementById("bnav").innerHTML = navs.map(function (n) {
+    var act = !state.screen && state.tab === n[0] ? "active" : "";
+    return '<button class="nav-btn ' + act + '" onclick="setTab(\'' + n[0] + '\')"><span class="nico">' + n[1] + '</span><span>' + t(n[2]) + '</span></button>';
+  }).join("");
+}
+
+function greeting() {
+  var h = new Date().getHours();
+  return h < 12 ? t("greetM") : h < 17 ? t("greetA") : t("greetE");
+}
+
+function exRow(e) {
+  var x = e[state.lang], dn = todayDone().indexOf(e.id) > -1;
+  return '<button class="ex-item" onclick="startExercise(\'' + e.id + '\')">' +
+    '<div class="ex-ico">' + e.e + '</div>' +
+    '<div class="ex-info"><b>' + x.n + '</b><small>' + x.r + ' · ' + e.cal + ' · ' + t("easy") + '</small></div>' +
+    (dn ? '<span class="badge done">✓ ' + t("done") + '</span>' : '<span class="badge">' + t("startEx") + ' →</span>') +
+  '</button>';
+}
+
+/* Main Tab Views */
+function viewHome() {
+  var planIds = store("plan") || ["sr", "ks", "br"];
+  var doneCnt = planIds.filter(function (id) { return todayDone().indexOf(id) > -1; }).length;
+  var pct = Math.round((doneCnt / planIds.length) * 100);
+  var circ = 2 * Math.PI * 32, off = circ - (pct / 100) * circ;
+  var streak = calcStreak(), w = getWater();
+  var cupsHtml = "";
+  for (var i = 1; i <= 8; i++) {
+    cupsHtml += '<button class="cup ' + (i <= w ? "full" : "") + '" onclick="setWater(' + i + ')" aria-label="Glass ' + i + '">' + (i <= w ? "💧" : "") + '</button>';
+  }
+
+  return '<div class="card hero-card">' +
+    '<div class="hero-top">' +
+      '<div><div class="sub">' + greeting() + ' 🙏</div><h1>' + t("todayGoal") + '</h1>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">' +
+        '<span class="badge gold">🔥 ' + streak + ' ' + t("streak") + '</span>' +
+        '<span class="badge" style="background:rgba(255,255,255,0.2);color:#fff">' + doneCnt + '/' + planIds.length + ' ' + t("done") + '</span>' +
+      '</div></div>' +
+      '<div class="progress-ring-wrap">' +
+        '<svg viewBox="0 0 78 78"><circle cx="39" cy="39" r="32" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="7"/>' +
+        '<circle cx="39" cy="39" r="32" fill="none" stroke="#f7c52b" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + circ + '" stroke-dashoffset="' + off + '"/></svg>' +
+        '<div class="ring-val">' + pct + '%</div>' +
+      '</div>' +
+    '</div>' +
+  '</div>' +
+
+  '<div class="grid2">' +
+    '<button class="tile" onclick="state.flow={};openScreen(\'painArea\')">' +
+      '<div class="tile-ico" style="background:var(--gold-soft)">🩹</div>' +
+      '<b>' + t("painCheck") + '</b><small>' + t("painSub") + '</small>' +
+    '</button>' +
+    '<button class="tile" onclick="openScreen(\'breathe\')">' +
+      '<div class="tile-ico" style="background:var(--blue-soft)">🌬️</div>' +
+      '<b>' + t("guidedBreath") + '</b><small>' + t("breathSub") + '</small>' +
+    '</button>' +
+  '</div>' +
+
+  '<div class="card">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center">' +
+      '<b>💧 ' + t("water") + '</b><span class="badge">' + w + '/8 ' + t("glasses") + '</span>' +
+    '</div>' +
+    '<div class="cups">' + cupsHtml + '</div>' +
+  '</div>' +
+
+  '<h2>📅 ' + t("todaysPlan") + '</h2>' +
+  planIds.map(function (id) {
+    var e = EX.find(function (x) { return x.id === id; });
+    return e ? exRow(e) : "";
+  }).join("");
+}
+
+function viewExercises() {
+  var cats = ["all", "neck", "shoulder", "back", "knee", "hands", "strength", "muscle", "care"];
+  var list = state.filter === "all" ? EX : EX.filter(function (e) { return e.a.indexOf(state.filter) > -1; });
+  return '<h1>🧘 ' + t("navEx") + '</h1>' +
+    '<div class="pills">' +
+      cats.map(function (c) {
+        return '<button class="pill ' + (state.filter === c ? "active" : "") + '" onclick="state.filter=\'' + c + '\';render()">' + t(c) + '</button>';
+      }).join("") +
+    '</div>' +
+    list.map(exRow).join("");
+}
+
+function viewHealth() {
+  var meds = getMeds(), logs = store("vitals") || [];
+  return '<h1>💊 ' + t("navHealth") + '</h1>' +
+    '<div class="card">' +
+      '<h2>' + t("meds") + '</h2>' +
+      (meds.length ? meds.map(function (m) {
+        var tk = isMedTaken(m.id);
+        return '<div class="med-item">' +
+          '<button class="med-check ' + (tk ? "on" : "") + '" onclick="toggleMed(\'' + m.id + '\')">' + (tk ? "✓" : "") + '</button>' +
+          '<div style="flex:1"><b>' + m.name + '</b><div class="sub" style="margin:0">' + t(m.slot) + '</div></div>' +
+          '<button class="chip-btn" onclick="delMed(\'' + m.id + '\')" aria-label="Delete">🗑️</button>' +
+        '</div>';
+      }).join("") : '<p class="sub">' + t("noMeds") + '</p>') +
+      '<div style="margin-top:14px;padding-top:12px;border-top:1.5px dashed var(--line)">' +
+        '<label>' + t("addMed") + '</label>' +
+        '<div style="display:grid;grid-template-columns:1fr 120px;gap:8px;margin-bottom:10px">' +
+          '<input id="medNameIn" placeholder="' + t("medName") + '">' +
+          '<select id="medSlotIn"><option value="morning">' + t("morning") + '</option><option value="afternoon">' + t("afternoon") + '</option><option value="evening">' + t("evening") + '</option><option value="night">' + t("night") + '</option></select>' +
+        '</div>' +
+        '<button class="btn soft sm" onclick="addMed()">' + t("addBtn") + '</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="card">' +
+      '<h2>🩺 ' + t("bpTitle") + '</h2>' +
+      '<div class="btn-row">' +
+        '<div><label>' + t("bpLbl") + '</label><input id="bpIn" placeholder="120/80"></div>' +
+        '<div><label>' + t("sugarLbl") + '</label><input id="sgIn" type="number" placeholder="110"></div>' +
+      '</div>' +
+      '<button class="btn pri sm" style="margin-top:12px" onclick="saveVital()">' + t("saveLog") + '</button>' +
+      (logs.length ? '<div style="margin-top:14px"><b>' + t("recentLogs") + '</b>' +
+        logs.slice(-5).reverse().map(function (l) {
+          return '<div class="med-item"><span>📅 ' + l.date + '</span><span><b>BP: ' + l.bp + '</b> · Sugar: ' + l.sg + '</span></div>';
+        }).join("") + '</div>' : "") +
+    '</div>' +
+    '<div class="warn-box">⚠️ ' + t("medWarn") + '</div>';
+}
+
+function viewProgress() {
+  var done = store("done") || {}, moods = store("moods") || [];
+  var daysLbl = state.lang === "en" ? ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"] : ["रवि","सोम","मंगल","बुध","गुरु","शुक्र","शनि"];
+  var bars = "", todayStr = dk();
+  for (var i = 6; i >= 0; i--) {
+    var d = new Date(); d.setDate(d.getDate() - i);
+    var k = dk(d), cnt = (done[k] || []).length;
+    var h = Math.min(100, cnt * 25);
+    bars += '<div class="day-col"><div class="day-bar-wrap"><div class="day-bar" style="height:' + (h || 6) + '%;opacity:' + (cnt ? 1 : 0.2) + '"></div></div><div class="day-lbl ' + (k === todayStr ? "today" : "") + '">' + daysLbl[d.getDay()] + '</div></div>';
+  }
+  return '<h1>📊 ' + t("navProg") + '</h1>' +
+    '<div class="grid2">' +
+      '<div class="card" style="text-align:center;margin:0"><div style="font-size:2rem;font-weight:700;color:var(--pri)">' + totalExercises() + '</div><small class="sub">' + t("totalEx") + '</small></div>' +
+      '<div class="card" style="text-align:center;margin:0"><div style="font-size:2rem;font-weight:700;color:var(--gold)">' + calcStreak() + ' 🔥</div><small class="sub">' + t("streak") + '</small></div>' +
+    '</div>' +
+    '<div class="card" style="margin-top:14px"><b>' + t("weekTitle") + '</b><div class="week-grid">' + bars + '</div></div>' +
+    (moods.length ? '<div class="card"><b>' + t("moodHist") + '</b>' +
+      moods.slice(-5).reverse().map(function (m) {
+        var ic = m.m === "better" ? "😊" : m.m === "same" ? "😐" : "😮‍💨";
+        return '<div class="med-item"><span>' + ic + ' ' + m.ex + '</span><small class="sub" style="margin:0">' + m.d + '</small></div>';
+      }).join("") + '</div>' : "") +
+    '<div class="no-print"><button class="btn soft" onclick="window.print()">🖨️ ' + t("printBtn") + '</button>' +
+    '<button class="btn sm" style="margin-top:12px;color:var(--red);border-color:var(--red)" onclick="if(confirm(\'Clear all saved data?\')){localStorage.clear();location.reload()}">' + t("resetBtn") + '</button></div>';
+}
+
+function viewHelp() {
+  var c = store("contacts") || { famN: "", famP: "", docN: "", docP: "" };
+  return '<h1>🆘 ' + t("sosTitle") + '</h1>' +
+    '<a class="btn red" href="tel:112">🚑 ' + t("call112") + '</a>' +
+    '<div class="card" style="margin-top:14px">' +
+      '<label>' + t("famName") + '</label><input value="' + c.famN + '" oninput="saveC(\'famN\',this.value)" placeholder="e.g. Beta / Beti">' +
+      '<label>' + t("famNum") + '</label><input type="tel" value="' + c.famP + '" oninput="saveC(\'famP\',this.value)" placeholder="+91...">' +
+      '<a id="cfam" class="btn gold" style="margin-top:12px" href="tel:' + c.famP + '">📞 ' + t("call") + ' ' + (c.famN || "") + '</a>' +
+    '</div>' +
+    '<div class="card">' +
+      '<label>' + t("docName") + '</label><input value="' + c.docN + '" oninput="saveC(\'docN\',this.value)" placeholder="Dr. ...">' +
+      '<label>' + t("docNum") + '</label><input type="tel" value="' + c.docP + '" oninput="saveC(\'docP\',this.value)" placeholder="+91...">' +
+      '<a id="cdoc" class="btn pri" style="margin-top:12px" href="tel:' + c.docP + '">📞 ' + t("call") + ' ' + (c.docN || "") + '</a>' +
+    '</div>';
+}
+function saveC(k, v) {
+  var c = store("contacts") || { famN: "", famP: "", docN: "", docP: "" };
+  c[k] = v; store("contacts", c);
+  var el = document.getElementById(k.indexOf("fam") === 0 ? "cfam" : "cdoc");
+  if (el && k.indexOf("P") > -1) el.href = "tel:" + v;
+}
+
+/* Modal / Flow Screens */
+function backBar() {
+  return '<button class="chip-btn" style="margin-bottom:12px" onclick="goBack()">← ' + t("backBtn") + '</button>';
+}
+function viewPainArea() {
+  var opts = [["knee","🦵"],["back","🧍"],["shoulder","💪"],["neck","🙆"],["hands","🤲"],["other","❓"]];
+  return backBar() + '<h1>' + t("wherePain") + '</h1><div class="grid2">' +
+    opts.map(function (o) {
+      return '<button class="tile" onclick="openScreen(\'painSev\',{area:\'' + o[0] + '\'})"><div class="tile-ico" style="background:var(--surface-alt)">' + o[1] + '</div><b>' + t(o[0]) + '</b></button>';
+    }).join("") + '</div>';
+}
+function viewPainSev() {
+  return backBar() + '<h1>' + t("howStrong") + '</h1>' +
+    '<button class="btn" style="margin-bottom:12px" onclick="openScreen(\'painDur\',{sev:\'mild\'})">' + t("mild") + '</button>' +
+    '<button class="btn gold" style="margin-bottom:12px" onclick="openScreen(\'painDur\',{sev:\'mod\'})">' + t("mod") + '</button>' +
+    '<button class="btn red" onclick="openScreen(\'stop\',{why:\'sev\'})">' + t("sev") + '</button>';
+}
+function viewPainDur() {
+  return backBar() + '<h1>' + t("sinceWhen") + '</h1>' +
+    ["d1","d2","d3","d4"].map(function (k) {
+      return '<button class="btn" style="margin-bottom:10px" onclick="openScreen(\'safetyQ\',{dur:\'' + k + '\',qi:0})">' + t(k) + '</button>';
+    }).join("");
+}
+function viewSafetyQ() {
+  var qi = state.flow.qi || 0, q = Q[qi][state.lang === "en" ? 0 : 1];
+  var pct = Math.round(((qi + 1) / Q.length) * 100);
+  return backBar() +
+    '<div class="sub"><b>' + t("safetyQ") + ' ' + (qi + 1) + '/' + Q.length + '</b></div>' +
+    '<div class="prog-track"><div class="prog-bar" style="width:' + pct + '%"></div></div>' +
+    '<div class="card"><h1>' + q + '</h1></div>' +
+    '<div class="btn-row">' +
+      '<button class="btn" onclick="ansQ(true)">' + t("yes") + '</button>' +
+      '<button class="btn pri" onclick="ansQ(false)">' + t("no") + '</button>' +
+    '</div>';
+}
+function ansQ(yes) {
+  if (yes) return openScreen("stop", { why: state.flow.qi === 5 ? "emg" : "flag" });
+  if (state.flow.qi < Q.length - 1) { state.flow.qi++; render(); }
+  else openScreen("painRes");
+}
+function viewStop() {
+  return backBar() +
+    '<div class="stop-box"><h1>⛔ ' + t("stop1") + '</h1><p>' + t("stop2") + '</p>' +
+    (state.flow.why === "emg" ? '<p><b>' + t("stop3") + '</b></p>' : "") + '</div>' +
+    '<button class="btn red" onclick="setTab(\'help\')">🆘 ' + t("navHelp") + '</button>' +
+    '<button class="btn" style="margin-top:10px" onclick="setTab(\'home\')">🏠 ' + t("navHome") + '</button>';
+}
+function viewPainRes() {
+  var a = state.flow.area || "other";
+  var ids = EX.filter(function (e) { return e.a.indexOf(a) > -1 && e.id !== "br"; }).map(function (e) { return e.id; });
+  ids = state.flow.sev === "mod" ? ids.slice(0, 2) : ids.slice(0, 3);
+  ids.push("br");
+  store("plan", ids);
+  return backBar() + '<h1>' + t("recTitle") + '</h1>' +
+    (state.flow.sev === "mod" ? '<div class="warn-box">⚠️ ' + t("modNote") + '</div>' : "") +
+    (state.flow.dur === "d4" ? '<div class="warn-box">ℹ️ ' + t("longNote") + '</div>' : "") +
+    ids.map(function (id) { return exRow(EX.find(function (x) { return x.id === id; })); }).join("");
+}
+
+/* Exercise Player */
+function startExercise(id) { state.activeEx = id; state.stepIdx = 0; openScreen("exPlay"); }
+function viewExPlay() {
+  var e = EX.find(function (x) { return x.id === state.activeEx; }), x = e[state.lang], i = state.stepIdx;
+  var pct = Math.round(((i + 1) / 3) * 100);
+  return backBar() +
+    '<h1>' + x.n + '</h1>' +
+    '<div class="demo-box"><div class="demo-emoji">' + e.e + '</div></div>' +
+    '<div class="prog-track"><div class="prog-bar" style="width:' + pct + '%"></div></div>' +
+    '<div class="card">' +
+      '<span class="badge">' + t("step") + ' ' + (i + 1) + '/3</span>' +
+      '<p style="font-size:1.35rem;font-weight:700;margin:10px 0 0">' + x.st[i] + '</p>' +
+    '</div>' +
+    '<div class="btn-row" style="margin-bottom:10px">' +
+      '<button class="btn soft sm" onclick="toggleExTimer(' + e.sec + ')" id="exTbtn">⏱ ' + e.sec + 's ' + t("timerStart") + '</button>' +
+      '<button class="btn soft sm" onclick="speak(\'' + x.st[i].replace(/'/g,"") + '\')">🔊 ' + t("listen") + '</button>' +
+    '</div>' +
+    (i < 2
+      ? '<button class="btn pri" onclick="stopTimers();state.stepIdx++;render()">' + t("next") + ' →</button>'
+      : '<button class="btn pri" onclick="finishEx()">' + t("finish") + '</button>') +
+    '<div class="warn-box">⚠️ ' + t("stopPain") + ' ' + t("avoid") + ' ' + x.av + '</div>';
+}
+function toggleExTimer(sec) {
+  var btn = document.getElementById("exTbtn");
+  if (TMR) { stopTimers(); if (btn) btn.textContent = "⏱ " + sec + "s " + t("timerStart"); return; }
+  TSEC = sec;
+  if (btn) btn.textContent = "⏹ " + TSEC + "s (" + t("timerStop") + ")";
+  TMR = setInterval(function () {
+    TSEC--;
+    var b = document.getElementById("exTbtn");
+    if (b) b.textContent = "⏹ " + TSEC + "s (" + t("timerStop") + ")";
+    if (TSEC <= 0) {
+      stopTimers(); chime(); speak(t("timeUp"));
+      if (b) b.textContent = "✅ " + t("timeUp");
+    }
+  }, 1000);
+}
+function finishEx() {
+  stopTimers(); chime();
+  var d = store("done") || {}, k = dk();
+  d[k] = d[k] || [];
+  if (d[k].indexOf(state.activeEx) < 0) d[k].push(state.activeEx);
+  store("done", d);
+  openScreen("exDone");
+}
+function viewExDone() {
+  return '<div class="card" style="text-align:center">' +
+    '<div style="font-size:4.2rem">🎉</div>' +
+    '<h1>' + t("wellDone") + '</h1><p class="sub">' + t("completedMsg") + '</p>' +
+    '<div class="badge gold">🔥 ' + calcStreak() + ' ' + t("streak") + '</div>' +
+  '</div>' +
+  '<div class="card"><b>' + t("feelNow") + '</b>' +
+    '<div class="btn-row-3" style="margin-top:12px">' +
+      '<button class="btn sm" onclick="saveMood(\'better\')">' + t("better") + '</button>' +
+      '<button class="btn sm" onclick="saveMood(\'same\')">' + t("same") + '</button>' +
+      '<button class="btn sm" onclick="saveMood(\'tired\')">' + t("tired") + '</button>' +
+    '</div>' +
+  '</div>' +
+  '<button class="btn pri" onclick="setTab(\'home\')">🏠 ' + t("navHome") + '</button>';
+}
+function saveMood(m) {
+  var e = EX.find(function (x) { return x.id === state.activeEx; });
+  var list = store("moods") || [];
+  list.push({ d: dk(), ex: e ? e[state.lang].n : "", m: m });
+  store("moods", list.slice(-20));
+  toast("Saved!");
+}
+
+/* Guided Breathing Coach (4s In, 4s Hold, 6s Out) */
+function viewBreathe() {
+  return backBar() + '<h1>🌬️ ' + t("guidedBreath") + '</h1>' +
+    '<div class="card breath-stage">' +
+      '<div class="breath-circle" id="bCircle">4-4-6</div>' +
+      '<div class="breath-label" id="bLabel">' + t("breathReady") + '</div>' +
+    '</div>' +
+    '<button class="btn pri" id="bBtn" onclick="toggleBreath()">' + t("startEx") + '</button>';
+}
+function toggleBreath() {
+  var btn = document.getElementById("bBtn");
+  if (BTMR) { stopTimers(); btn.textContent = t("startEx"); document.getElementById("bLabel").textContent = t("breathReady"); document.getElementById("bCircle").style.transform = "scale(1)"; return; }
+  btn.textContent = t("timerStop");
+  var phases = [
+    { lbl: t("breathIn"), sec: 4, sc: 1.25 },
+    { lbl: t("breathHold"), sec: 4, sc: 1.25 },
+    { lbl: t("breathOut"), sec: 6, sc: 0.85 }
+  ];
+  var pi = 0, rem = phases[0].sec;
+  function tick() {
+    var c = document.getElementById("bCircle"), l = document.getElementById("bLabel");
+    if (!c || !l) { stopTimers(); return; }
+    c.textContent = rem;
+    l.textContent = phases[pi].lbl;
+    c.style.transform = "scale(" + phases[pi].sc + ")";
+    if (rem === phases[pi].sec) speak(phases[pi].lbl);
+    rem--;
+    if (rem < 0) { pi = (pi + 1) % phases.length; rem = phases[pi].sec; }
+  }
+  tick();
+  BTMR = setInterval(tick, 1000);
+}
+
+/* Main Render */
+function render() {
+  renderHeaderAndNav();
+  var html = "";
+  if (state.screen) {
+    var map = {
+      painArea: viewPainArea, painSev: viewPainSev, painDur: viewPainDur,
+      safetyQ: viewSafetyQ, stop: viewStop, painRes: viewPainRes,
+      exPlay: viewExPlay, exDone: viewExDone, breathe: viewBreathe
+    };
+    html = (map[state.screen] || viewHome)();
+  } else {
+    var tabs = { home: viewHome, exercises: viewExercises, health: viewHealth, progress: viewProgress, help: viewHelp };
+    html = (tabs[state.tab] || viewHome)();
+  }
+  document.getElementById("app").innerHTML = '<div class="view">' + html + '<p class="disc">' + t("disc") + '</p></div>';
+}
+
+/* ===== MORE: profile, BMI, care guides ===== */
+function L(en, hi) { return state.lang === "hi" ? hi : en; }
+function esc(v) { return String(v || "").replace(/[&<>"]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+var PF = [["name","Full name","पूरा नाम"],["age","Age","उम्र"],["gender","Gender","लिंग"],["ht","Height (cm)","लंबाई (सेमी)"],["wt","Weight (kg)","वज़न (किलो)"],["blood","Blood group","रक्त समूह"],["sos","Emergency contact","आपातकालीन संपर्क"],["allergy","Allergies","एलर्जी"],["cond","Health conditions","बीमारियाँ"],["appt","Next doctor visit (date, doctor)","अगली डॉक्टर मुलाक़ात (तारीख, डॉक्टर)"]];
+function bmiText(p) {
+  var h = p.ht / 100, w = +p.wt;
+  if (!(p.ht >= 100 && p.ht <= 230 && w >= 25 && w <= 250)) return L("Enter a valid height and weight to see BMI.", "BMI देखने के लिए सही लंबाई और वज़न भरें।");
+  var b = w / (h * h);
+  var c = b < 18.5 ? L("Underweight", "कम वज़न") : b < 23 ? L("Healthy range", "स्वस्थ सीमा") : b < 25 ? L("Overweight", "अधिक वज़न") : L("Obese range", "मोटापा");
+  return "BMI " + b.toFixed(1) + ": " + c;
+}
+function saveP(k, v) { var p = store("profile") || {}; p[k] = v; store("profile", p); document.getElementById("bmiOut").textContent = bmiText(p); }
+function fold(title, items) { return '<details class="card"><summary><b>' + title + '</b></summary><ul>' + items.map(function (i) { return "<li>" + i + "</li>"; }).join("") + '</ul></details>'; }
+function viewMore() {
+  var p = store("profile") || {};
+  return '<h1>' + L("Profile and care guides", "प्रोफ़ाइल और देखभाल") + '</h1>' +
+  '<button class="btn soft" onclick="document.body.classList.toggle(\'hc\')">' + L("High contrast on / off", "हाई कंट्रास्ट चालू / बंद") + '</button>' +
+  '<div class="card" style="margin-top:14px">' + PF.map(function (f) { return '<label>' + L(f[1], f[2]) + '<input value="' + esc(p[f[0]]) + '" oninput="saveP(\'' + f[0] + '\',this.value)"></label>'; }).join("") +
+  '<p><b id="bmiOut" aria-live="polite">' + bmiText(p) + '</b></p><p class="sub">' + L("BMI is only a screening measure, not a diagnosis. These cut-offs are for Asian adults and are less reliable for older people. Saved only in this browser. The visit note does not send alerts.", "BMI केवल एक स्क्रीनिंग माप है, निदान नहीं। ये सीमाएँ एशियाई वयस्कों के लिए हैं और बुज़ुर्गों में कम भरोसेमंद हैं। जानकारी इसी ब्राउज़र में रहती है। मुलाक़ात का नोट कोई अलर्ट नहीं भेजता।") + '</p></div>' +
+  '<h2>' + L("First aid: call 112 in an emergency", "प्राथमिक उपचार: आपात स्थिति में 112 पर कॉल करें") + '</h2>' +
+  fold(L("Chest pain or trouble breathing", "सीने में दर्द या साँस में तकलीफ़"), [L("Call 112 at once. Sit and rest. Do not drive yourself.", "तुरंत 112 पर कॉल करें। बैठकर आराम करें। खुद गाड़ी न चलाएँ।")]) +
+  fold(L("Possible stroke", "स्ट्रोक की आशंका"), [L("Face drooping, arm weakness or unclear speech: call 112 and note the time it began.", "चेहरा लटकना, हाथ में कमज़ोरी या अस्पष्ट बोली: 112 पर कॉल करें और शुरू होने का समय लिखें।")]) +
+  fold(L("Fall", "गिरना"), [L("Do not rush to stand. After a head hit, severe pain or if on blood thinners, get medical help now.", "जल्दी खड़े न हों। सिर में चोट, तेज़ दर्द या खून पतला करने की दवा लेते हों तो तुरंत इलाज लें।")]) +
+  fold(L("Burn", "जलना"), [L("Cool under running water for 20 minutes. No ice, paste or butter. See a doctor for large or deep burns.", "20 मिनट बहते पानी से ठंडा करें। बर्फ़, पेस्ट या मक्खन न लगाएँ। बड़े या गहरे जलने पर डॉक्टर को दिखाएँ।")]) +
+  '<h2>' + L("Everyday Indian food", "रोज़ का भारतीय भोजन") + '</h2>' +
+  fold(L("Simple plate ideas", "थाली के आसान सुझाव"), [L("Dal, curd or paneer for protein", "प्रोटीन के लिए दाल, दही या पनीर"), L("Seasonal vegetables such as palak and carrot", "पालक, गाजर जैसी मौसमी सब्ज़ियाँ"), L("Whole fruit such as guava (vitamin C) or banana (potassium)", "साबुत फल जैसे अमरूद (विटामिन C) या केला (पोटैशियम)"), L("With diabetes, kidney or heart disease, ask your doctor about diet and fluids first", "मधुमेह, किडनी या दिल की बीमारी हो तो पहले डॉक्टर से भोजन और पानी पूछें")]);
+}
+(function () {
+  var nav = renderHeaderAndNav, draw = render;
+  renderHeaderAndNav = function () {
+    nav();
+    document.getElementById("bnav").insertAdjacentHTML("beforeend", '<button class="nav-btn ' + (!state.screen && state.tab === "more" ? "active" : "") + '" onclick="setTab(\'more\')"><span class="nico">👤</span><span>' + L("Profile", "प्रोफ़ाइल") + '</span></button>');
+  };
+  render = function () {
+    draw();
+    if (!state.screen && state.tab === "more") document.querySelector("#app .view").innerHTML = viewMore() + '<p class="disc">' + t("disc") + '</p>';
+  };
+})();
+/* ===== ICONS: swap emoji for line icons ===== */
+var IC = {
+ home:"M3 11l9-8 9 8M5 10v10h14V10", person:"M12 3a2 2 0 100 4 2 2 0 000-4M5 9h14M12 9v6l-4 6M12 15l4 6",
+ sound:"M4 9v6h4l5 4V5L8 9zM17 9q3 3 0 6", mute:"M4 9v6h4l5 4V5L8 9zM16 9l5 6M21 9l-5 6",
+ check:"M4 12l5 5L20 6", smile:"M12 3a9 9 0 100 18 9 9 0 000-18M8 14q4 4 8 0M9 9v1M15 9v1",
+ meh:"M12 3a9 9 0 100 18 9 9 0 000-18M8 15h8M9 9v1M15 9v1", sad:"M12 3a9 9 0 100 18 9 9 0 000-18M8 16q4-4 8 0M9 9v1M15 9v1",
+ air:"M3 8h11a3 3 0 10-3-3M3 12h15a3 3 0 11-3 3M3 16h6", sos:"M12 3l10 18H2zM12 10v5M12 18v.5",
+ moon:"M20 14A8 8 0 1110 4a7 7 0 0010 10z", sun:"M12 8a4 4 0 100 8 4 4 0 000-8M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2",
+ drop:"M12 3q7 8 7 12a7 7 0 01-14 0q0-4 7-12", pill:"M10 21a5 5 0 01-7-7L14 3a5 5 0 017 7zM8 9l7 7",
+ chart:"M4 20V10M10 20V4M16 20v-7M2 20h20", cal:"M4 5h16v16H4zM4 10h16M8 3v4M16 3v4",
+ phone:"M5 3h4l2 5-3 2q3 5 6 6l2-3 5 2v4q-1 2-3 2C10 21 3 14 3 5z", clock:"M12 3a9 9 0 100 18 9 9 0 000-18M12 7v5l4 2",
+ heart:"M12 21C-4 11 5-1 12 7c7-8 16 4 0 14", game:"M3 8h18v10H3zM7 11v4M5 13h4M16 12v.5M18 14v.5",
+ user:"M12 3a4 4 0 100 8 4 4 0 000-8M4 21q1-7 8-7t8 7"
+};
+var EM = {"🏠":"home","🧘":"person","🙆":"person","🧍":"person","🙌":"person","🦵":"person","🦶":"person","💪":"person","🤲":"heart","🙏":"heart","🐈":"person","🪑":"person",
+ "🔊":"sound","🔇":"mute","✅":"check","✓":"check","🎉":"smile","😊":"smile","🙂":"smile","😐":"meh","😮":"meh","🤷":"person","❓":"meh","😣":"sad","💨":"air","🌬":"air",
+ "🆘":"sos","⚠":"sos","⛔":"sos","🚑":"sos","🌙":"moon","☀":"sun","🔥":"sun","💧":"drop","💊":"pill","🩹":"pill","🩺":"heart","🌿":"heart","📊":"chart","📅":"cal",
+ "📞":"phone","⏱":"clock","⏹":"clock","🗑":"mute","🖨":"chart","👤":"user","🎲":"game"};
+function svg(n) { return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="' + IC[n] + '"/></svg>'; }
+var emRe = new RegExp("(" + Object.keys(EM).join("|") + ")\\uFE0F?", "g");
+function iconify() {
+  var w = document.createTreeWalker(document.body, 4), list = [], n;
+  while ((n = w.nextNode())) if (!/SCRIPT|STYLE|TEXTAREA|OPTION/.test(n.parentNode.nodeName) && n.nodeValue.search(emRe) > -1) list.push(n);
+  list.forEach(function (n) {
+    var s = document.createElement("span");
+    s.innerHTML = esc(n.nodeValue).replace(emRe, function (m, e) { return svg(EM[e]); });
+    n.replaceWith(s);
+  });
+}
+/* ===== FREE TIME ===== */
+var G = {}, medT;
+var IDEAS = [["Call an old friend","किसी पुराने दोस्त को फ़ोन करें"],["Tell a grandchild a story from your childhood","बच्चों को बचपन की कहानी सुनाएँ"],["Water or prune a plant","पौधे को पानी दें या छाँटें"],["Listen to a favourite old song","कोई पसंदीदा पुराना गाना सुनें"],["Write down a family recipe","घर की कोई रेसिपी लिखें"],["Sort and name old photos","पुरानी तस्वीरें छाँटकर नाम लिखें"],["Draw or colour for ten minutes","दस मिनट चित्र बनाएँ या रंग भरें"]];
+var QZ = [["Which food gives the most protein?","किसमें सबसे ज़्यादा प्रोटीन है?",["Dal","दाल"],["Cucumber","खीरा"]],["Which fruit is rich in vitamin C?","किस फल में विटामिन C भरपूर है?",["Amla","आँवला"],["Banana","केला"]],["India's emergency number is?","भारत का आपातकालीन नंबर?",["112","112"],["911","911"]],["How many sides does a hexagon have?","षट्भुज की कितनी भुजाएँ होती हैं?",["Six","छह"],["Eight","आठ"]]];
+function newGame() {
+  var a = ["home","sun","drop","heart","phone","moon"]; a = a.concat(a);
+  for (var i = a.length - 1; i > 0; i--) { var j = Math.random() * (i + 1) | 0, x = a[i]; a[i] = a[j]; a[j] = x; }
+  G = { cards: a, open: [], done: {}, moves: 0 }; drawGame();
+}
+function drawGame() {
+  var el = document.getElementById("game"); if (!el) return;
+  var won = Object.keys(G.done).length === 12;
+  el.innerHTML = '<div class="grid">' + G.cards.map(function (c, i) { var up = G.done[i] || G.open.indexOf(i) > -1; return '<button class="btn" aria-label="' + (up ? c : L("Hidden card ", "छिपा कार्ड ") + (i + 1)) + '" onclick="flip(' + i + ')">' + (up ? svg(c) : "?") + '</button>'; }).join("") + '</div><p aria-live="polite">' + (won ? L("All pairs found. ", "सभी जोड़े मिल गए। ") : "") + L("Moves: ", "चालें: ") + G.moves + '</p>';
+}
+function flip(i) {
+  if (G.done[i] || G.open.length > 1 || G.open.indexOf(i) > -1) return;
+  G.open.push(i);
+  if (G.open.length === 2) {
+    var g = G, a = g.open[0]; g.moves++;
+    if (g.cards[a] === g.cards[i]) { g.done[a] = g.done[i] = 1; g.open = []; }
+    else setTimeout(function () { g.open = []; drawGame(); }, 900);
+  }
+  drawGame();
+}
+var qi = 0, order = 0;
+function drawQuiz() {
+  var el = document.getElementById("quiz"); if (!el) return;
+  var q = QZ[qi % QZ.length]; order = Math.random() < .5 ? 0 : 1;
+  var o = order ? [3, 2] : [2, 3];
+  el.innerHTML = '<p><b>' + L(q[0], q[1]) + '</b></p>' + o.map(function (k) { return '<button class="btn" style="margin-bottom:8px" onclick="answer(' + (k === 2) + ')">' + L(q[k][0], q[k][1]) + '</button>'; }).join("");
+}
+function answer(ok) { toast(ok ? L("Correct!", "सही जवाब!") : L("Not quite, try again", "फिर कोशिश करें")); if (ok) { qi++; drawQuiz(); } }
+function meditate(min) {
+  clearInterval(medT); var end = Date.now() + min * 60000;
+  function tick() {
+    var el = document.getElementById("med"); if (!el) return clearInterval(medT);
+    var s = Math.max(0, Math.round((end - Date.now()) / 1000));
+    el.textContent = s ? Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2) : L("Session complete", "ध्यान पूरा हुआ");
+    if (!s) { clearInterval(medT); chime(); }
+  }
+  medT = setInterval(tick, 500); tick();
+}
+function idea() { var d = IDEAS[Math.random() * IDEAS.length | 0]; document.getElementById("idea").textContent = L(d[0], d[1]); }
+function viewFun() {
+  return '<h1>' + L("Free time", "खाली समय") + '</h1>' +
+  '<div class="card"><h2>' + L("Find the pairs", "जोड़े मिलाएँ") + '</h2><div id="game"></div><button class="btn soft" onclick="newGame()">' + L("New game", "नया खेल") + '</button></div>' +
+  '<div class="card"><h2>' + L("Quick quiz", "छोटी क्विज़") + '</h2><div id="quiz"></div></div>' +
+  '<div class="card"><h2>' + L("Quiet sitting", "शांत ध्यान") + '</h2><p id="med" style="font-size:2rem">0:00</p><div class="grid">' + [1,3,5].map(function (m) { return '<button class="btn" onclick="meditate(' + m + ')">' + m + L(" min", " मिनट") + '</button>'; }).join("") + '</div></div>' +
+  '<div class="card"><h2>' + L("Something to do", "आज क्या करें") + '</h2><p id="idea" aria-live="polite"></p><button class="btn pri" onclick="idea()">' + L("Show another idea", "दूसरा सुझाव") + '</button></div>';
+}
+(function () {
+  var nav = renderHeaderAndNav, draw = render;
+  renderHeaderAndNav = function () {
+    nav();
+    var b = document.getElementById("bnav"), p = b.querySelector('[onclick*="progress"]'); if (p) p.remove();
+    b.lastElementChild.insertAdjacentHTML("beforebegin", '<button class="nav-btn ' + (!state.screen && state.tab === "fun" ? "active" : "") + '" onclick="setTab(\'fun\')">' + '<span class="nico">🎲</span><span>' + L("Fun", "मनोरंजन") + '</span></button>');
+  };
+  render = function () {
+    draw();
+    var v = document.querySelector("#app .view");
+    if (!state.screen && state.tab === "fun") { v.innerHTML = viewFun() + '<p class="disc">' + t("disc") + '</p>'; newGame(); drawQuiz(); idea(); }
+    if (!state.screen && state.tab === "more") v.insertAdjacentHTML("afterbegin", '<button class="btn soft" style="margin-bottom:12px" onclick="setTab(\'progress\')">📊 ' + t("navProg") + '</button>');
+  };
+  new MutationObserver(iconify).observe(document.body, { childList: true, subtree: true, characterData: true });
+})();
+/* ===== Easy mode, reminders, sleep chart, family share ===== */
+function setEasy(on) {
+  store("easy", on);
+  document.body.classList.toggle("hc", on);
+  document.documentElement.style.setProperty("--scale", on ? 1.25 : 1);
+  if (on) state.voice = true;
+  savePrefs();
+}
+function toggleEasy() { var on = !store("easy"); setEasy(on); render(); if (on) speak(L("Easy mode is on", "आसान मोड चालू है")); }
+function addRem() {
+  var n = document.getElementById("rn").value.trim(), at = document.getElementById("rt").value;
+  if (!n || !at) return toast(L("Enter a name and a time", "नाम और समय भरें"));
+  var r = store("rems") || []; r.push({ n: n, at: at }); store("rems", r); render();
+}
+function delRem(i) { var r = store("rems") || []; r.splice(i, 1); store("rems", r); render(); }
+function checkRem() {
+  var d = new Date(), now = ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2), r = store("rems") || [], hit = [];
+  r.forEach(function (x) { if (x.at === now && x.last !== dk()) { x.last = dk(); hit.push(x.n); } });
+  if (!hit.length) return;
+  store("rems", r); chime(); speak(hit.join(", "));
+  document.getElementById("due").textContent = L("Reminder: ", "याद दिलाना: ") + hit.join(", ");
+  document.getElementById("due").hidden = false;
+}
+function saveSleep(v) {
+  if (!(v > 0 && v <= 16)) return toast(L("Enter hours from 1 to 16", "1 से 16 घंटे भरें"));
+  var s = store("sleep") || {}; s[dk()] = +v; store("sleep", s); render();
+}
+function sleepChart() {
+  var s = store("sleep") || {}, out = "";
+  for (var i = 6; i >= 0; i--) {
+    var d = new Date(); d.setDate(d.getDate() - i);
+    var h = s[dk(d)] || 0;
+    out += '<div><span>' + (h || "–") + '</span><i style="height:' + h * 6 + 'px"></i><span>' + d.getDate() + '</span></div>';
+  }
+  return '<div class="bars">' + out + '</div>';
+}
+function shareDay() {
+  var h = (store("sleep") || {})[dk()];
+  var m = L("My day: ", "मेरा आज: ") + getWater() + L(" glasses of water, ", " गिलास पानी, ") + todayDone().length + L(" exercises", " व्यायाम") + (h ? ", " + h + L(" hours of sleep", " घंटे नींद") : "");
+  window.open("https://wa.me/?text=" + encodeURIComponent(m), "_blank");
+}
+function homeExtra() {
+  return '<div class="card"><h2>' + L("Reminders", "रिमाइंडर") + '</h2>' +
+  (store("rems") || []).map(function (x, i) { return '<p>' + esc(x.at) + " " + esc(x.n) + ' <button class="chip-btn" onclick="delRem(' + i + ')">' + L("Remove", "हटाएँ") + '</button></p>'; }).join("") +
+  '<label>' + L("Remind me to", "क्या याद दिलाएँ") + '<input id="rn"></label><label>' + L("Time", "समय") + '<input id="rt" type="time"></label><button class="btn soft" style="margin-top:8px" onclick="addRem()">' + L("Add daily reminder", "रोज़ का रिमाइंडर जोड़ें") + '</button><p class="sub">' + L("Rings only while this app is open.", "यह ऐप खुला होने पर ही बजता है।") + '</p></div>' +
+  '<div class="card"><h2>' + L("Sleep this week", "इस हफ़्ते की नींद") + '</h2>' + sleepChart() + '<label>' + L("Hours slept last night", "कल रात कितने घंटे सोए") + '<input type="number" min="1" max="16" step="0.5" onchange="saveSleep(this.value)"></label></div>' +
+  '<button class="btn gold" onclick="shareDay()">' + L("Share my day on WhatsApp", "WhatsApp पर अपना दिन भेजें") + '</button>';
+}
+(function () {
+  var draw = render;
+  render = function () {
+    draw();
+    if (!state.screen && state.tab === "home") {
+      var v = document.querySelector("#app .view");
+      v.insertAdjacentHTML("afterbegin", '<button class="btn pri" style="margin-bottom:12px" aria-pressed="' + !!store("easy") + '" onclick="toggleEasy()">' + (store("easy") ? L("Turn off easy mode", "आसान मोड बंद करें") : L("Easy mode: big text, voice, high contrast", "आसान मोड: बड़े अक्षर, आवाज़")) + '</button>');
+      v.querySelector(".disc").insertAdjacentHTML("beforebegin", homeExtra());
+    }
+  };
+  document.body.insertAdjacentHTML("afterbegin", '<div id="due" class="card" role="alert" hidden onclick="this.hidden=true"></div>');
+  if (store("easy")) setEasy(true);
+  setInterval(checkRem, 15000);
+})();
+/* ===== More items: tips, challenges, produce, quiz, ideas ===== */
+QZ.push(["Which vegetable is rich in beta-carotene?","किस सब्ज़ी में बीटा-कैरोटीन भरपूर है?",["Carrot","गाजर"],["Radish","मूली"]],
+ ["Which is the better everyday drink?","रोज़ के लिए बेहतर पेय कौन सा है?",["Water","पानी"],["Cola","कोला"]],
+ ["Which planet is called the red planet?","लाल ग्रह किसे कहते हैं?",["Mars","मंगल"],["Venus","शुक्र"]],
+ ["How many days are in a leap year?","लीप वर्ष में कितने दिन होते हैं?",["366","366"],["364","364"]]);
+IDEAS.push(["Solve a crossword or sudoku","पहेली या सुडोकू हल करें"],["Teach someone a word in your mother tongue","किसी को अपनी मातृभाषा का एक शब्द सिखाएँ"],["Read the newspaper aloud","अख़बार ज़ोर से पढ़ें"],["Play carrom or cards with family","परिवार के साथ कैरम या ताश खेलें"],["Sit by a window and name the birds you hear","खिड़की के पास बैठकर पक्षियों की आवाज़ पहचानें"]);
+var TIPS = [["Stand up and stretch after sitting for a while.","देर तक बैठने के बाद उठकर शरीर सीधा करें।"],["Keep a night light on the way to the bathroom.","बाथरूम के रास्ते में रात की बत्ती रखें।"],["Wash your hands with soap before eating.","खाने से पहले साबुन से हाथ धोएँ।"],["Try to sleep and wake at the same time daily.","रोज़ एक ही समय पर सोने और उठने की कोशिश करें।"],["Keep your medicine list with you at doctor visits.","डॉक्टर के पास दवाओं की सूची साथ ले जाएँ।"]];
+var CH = [["Walk for 10 comfortable minutes","आराम से 10 मिनट टहलें"],["Call one person you miss","जिसकी याद आती है, उसे फ़ोन करें"],["Add one vegetable to a meal","भोजन में एक सब्ज़ी और जोड़ें"],["Take five slow breaths, three times today","आज तीन बार पाँच धीमी साँसें लें"]];
+function doneCh() { var c = store("ch") || {}; c[dk()] = !c[dk()]; store("ch", c); render(); }
+(function () {
+  var draw = render;
+  render = function () {
+    draw();
+    if (state.screen) return;
+    var v = document.querySelector("#app .view"), end = v.querySelector(".disc"), n = Math.floor(Date.now() / 864e5);
+    var tip = TIPS[n % TIPS.length], ch = CH[n % CH.length], ok = (store("ch") || {})[dk()];
+    if (state.tab === "home") end.insertAdjacentHTML("beforebegin", '<div class="card" style="margin-top:14px"><h2>' + L("Tip for today", "आज का सुझाव") + '</h2><p>' + L(tip[0], tip[1]) + '</p><h2>' + L("Today's challenge", "आज की चुनौती") + '</h2><p>' + L(ch[0], ch[1]) + '</p><button class="btn soft" onclick="doneCh()">' + (ok ? L("Done today (tap to undo)", "आज पूरा हुआ (हटाने के लिए दबाएँ)") : L("Mark as done", "पूरा हुआ")) + '</button></div>');
+    if (state.tab === "more") end.insertAdjacentHTML("beforebegin", '<h2>' + L("Fruit and vegetables", "फल और सब्ज़ियाँ") + '</h2>' +
+      fold(L("What they give you", "इनसे क्या मिलता है"), [L("Amla and guava: vitamin C", "आँवला और अमरूद: विटामिन C"), L("Banana: potassium", "केला: पोटैशियम"), L("Papaya: vitamins A and C", "पपीता: विटामिन A और C"), L("Spinach: folate, iron and vitamin K", "पालक: फोलेट, आयरन और विटामिन K"), L("Carrot: beta-carotene", "गाजर: बीटा-कैरोटीन"), L("Ask your doctor first if you have kidney disease or take blood thinners", "किडनी की बीमारी हो या खून पतला करने की दवा लेते हों तो पहले डॉक्टर से पूछें")]));
+  };
+})();
+/* ===== Strength moves, games, help, health logs ===== */
+T.strength = ["Strength","ताकत"];
+[["sts",["Chair Sit to Stand","कुर्सी से उठना-बैठना"],["5 times","5 बार"],[["Sit near the front of a firm chair placed against a wall.","दीवार से लगी मज़बूत कुर्सी पर आगे की ओर बैठें।"],["Lean forward and stand up slowly, using your hands if needed.","आगे झुकें और धीरे खड़े हों, ज़रूरत हो तो हाथों का सहारा लें।"],["Sit down slowly. Repeat 5 times.","धीरे बैठें। 5 बार करें।"]]],
+ ["wp",["Wall Push-up","दीवार पुश-अप"],["8 times","8 बार"],[["Stand an arm's length from a wall, palms on it.","दीवार से एक हाथ दूर खड़े हों, हथेलियाँ दीवार पर रखें।"],["Bend your elbows and bring your chest closer, body straight.","कोहनी मोड़कर छाती पास लाएँ, शरीर सीधा रखें।"],["Push back slowly. Repeat 8 times.","धीरे पीछे धकेलें। 8 बार करें।"]]],
+ ["hr",["Heel Raises","एड़ी उठाना"],["8 times","8 बार"],[["Stand holding a kitchen counter or heavy table.","रसोई के स्लैब या भारी मेज़ को पकड़कर खड़े हों।"],["Rise slowly onto your toes.","धीरे पंजों पर उठें।"],["Lower your heels gently. Repeat 8 times.","एड़ी धीरे नीचे लाएँ। 8 बार करें।"]]],
+ ["bc",["Bottle Arm Curl","बोतल से बाँह की कसरत"],["8 each arm","हर हाथ 8 बार"],[["Sit tall holding a small filled water bottle.","पानी की छोटी भरी बोतल पकड़कर सीधे बैठें।"],["Bend your elbow to lift the bottle towards your shoulder.","कोहनी मोड़कर बोतल कंधे की ओर उठाएँ।"],["Lower slowly. Do 8 with each arm.","धीरे नीचे लाएँ। हर हाथ से 8 बार करें।"]]]
+].forEach(function (m) {
+  function x(k) { return { n: m[1][k], r: m[2][k], st: m[3].map(function (s) { return s[k]; }), av: ["Stop if you feel pain, dizziness or breathlessness.","दर्द, चक्कर या साँस फूले तो रुकें।"][k] }; }
+  EX.push({ id: m[0], a: ["strength"], e: "💪", sec: 10, cal: ["3 min"][0], en: x(0), hi: x(1) });
+});
+var XO, nx;
+function newXO() { XO = ["","","","","","","","",""]; drawXO(); }
+function win(c) { return ["012","345","678","036","147","258","048","246"].some(function (l) { return [0,1,2].every(function (i) { return XO[l[i]] === c; }); }); }
+function drawXO(msg) {
+  document.getElementById("xo").innerHTML = '<div class="grid">' + XO.map(function (c, i) { return '<button class="btn" aria-label="' + (c || L("Empty square ", "खाली खाना ") + (i + 1)) + '" onclick="playXO(' + i + ')">' + (c || "&nbsp;") + '</button>'; }).join("") + '</div><p aria-live="polite">' + (msg || L("You are X", "आप X हैं")) + '</p>';
+}
+function playXO(i) {
+  if (XO[i] || win("X") || win("O")) return;
+  XO[i] = "X";
+  if (win("X")) return drawXO(L("You win!", "आप जीत गए!"));
+  var free = XO.map(function (c, k) { return c ? -1 : k; }).filter(function (k) { return k > -1; });
+  if (!free.length) return drawXO(L("Draw", "बराबरी"));
+  XO[free[Math.random() * free.length | 0]] = "O";
+  drawXO(win("O") ? L("Computer wins", "कंप्यूटर जीता") : "");
+}
+function newNum() { nx = 1; var a = [1,2,3,4,5,6,7,8,9].sort(function () { return Math.random() - .5; }); document.getElementById("num").innerHTML = '<div class="grid">' + a.map(function (n) { return '<button class="btn" onclick="tapNum(this,' + n + ')">' + n + '</button>'; }).join("") + '</div>'; }
+function tapNum(b, n) { if (n !== nx) return toast(L("Find ", "ढूँढें ") + nx); b.disabled = true; b.style.opacity = .3; if (++nx > 9) toast(L("Well done!", "शाबाश!")); }
+function saveLog(k, id, lo, hi) {
+  var v = +document.getElementById(id).value;
+  if (!(v >= lo && v <= hi)) return toast(L("Check the number", "संख्या जाँचें"));
+  var a = store(k) || []; a.push({ d: dk(), v: v }); store(k, a.slice(-30)); render();
+}
+function logCard(k, title, lo, hi) {
+  var a = store(k) || [];
+  return '<div class="card"><h2>' + title + '</h2><input id="in_' + k + '" type="number" aria-label="' + title + '"><button class="btn soft" style="margin-top:8px" onclick="saveLog(\'' + k + '\',\'in_' + k + '\',' + lo + ',' + hi + ')">' + L("Save", "सहेजें") + '</button>' + a.slice(-5).reverse().map(function (x) { return '<p>' + x.d + ": <b>" + x.v + '</b></p>'; }).join("") + '</div>';
+}
+(function () {
+  var draw = render;
+  render = function () {
+    draw();
+    if (state.screen) return;
+    var v = document.querySelector("#app .view"), end = v.querySelector(".disc"), p = store("profile") || {};
+    function add(h) { end.insertAdjacentHTML("beforebegin", h); }
+    if (state.tab === "fun") { add('<div class="card"><h2>' + L("Noughts and crosses", "काटा-ज़ीरो") + '</h2><div id="xo"></div><button class="btn soft" onclick="newXO()">' + L("New game", "नया खेल") + '</button></div><div class="card"><h2>' + L("Tap 1 to 9 in order", "1 से 9 क्रम से दबाएँ") + '</h2><div id="num"></div><button class="btn soft" onclick="newNum()">' + L("New game", "नया खेल") + '</button></div>'); newXO(); newNum(); }
+    if (state.tab === "help") add('<a class="btn red" href="tel:108">' + L("Ambulance 108", "एम्बुलेंस 108") + '</a><a class="btn" style="margin-top:8px" href="tel:14567">' + L("Elder Line 14567", "एल्डर लाइन 14567") + '</a><a class="btn" style="margin-top:8px" href="tel:14416">' + L("Tele-MANAS (mental health) 14416", "टेली-मानस (मानसिक स्वास्थ्य) 14416") + '</a><a class="btn soft" style="margin-top:8px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/hospitals+near+me">' + L("Find hospitals near me", "पास के अस्पताल खोजें") + '</a><div class="card" style="margin-top:12px"><h2>' + L("Medical ID", "मेडिकल पहचान") + '</h2>' + ["name","age","blood","allergy","cond","sos"].map(function (k) { var f = PF.filter(function (q) { return q[0] === k; })[0]; return '<p>' + L(f[1], f[2]) + ": <b>" + (esc(p[k]) || "–") + '</b></p>'; }).join("") + '</div>');
+    if (state.tab === "health") add('<p class="warn-box">' + L("Below 70: if you can swallow safely, take sugar or juice now and tell someone. Confused or fainting: call 108, give nothing by mouth. Above 300: contact your doctor today.", "70 से कम: निगल सकें तो तुरंत चीनी या जूस लें और किसी को बताएँ। भ्रम या बेहोशी हो तो 108 पर कॉल करें, मुँह में कुछ न दें। 300 से ज़्यादा: आज ही डॉक्टर से बात करें।") + '</p>' + logCard("weight", L("Weight (kg)", "वज़न (किलो)"), 25, 250));
+  };
+})();
+/* ===== Muscle + health exercises, 3D walk, 2D catch, slide puzzle ===== */
+T.muscle = ["Muscle building","मांसपेशी"]; T.care = ["Health","सेहत"];
+[["muscle","sq",["Bodyweight Squat","स्क्वाट"],["3 sets of 10","10 के 3 सेट"],["Stand with feet shoulder-width apart.|पैर कंधों जितने खोलकर खड़े हों।","Push hips back and bend your knees as far as is comfortable.|कूल्हे पीछे ले जाकर आराम जितना घुटने मोड़ें।","Press through your feet to stand. Do 10, rest, repeat.|पैरों पर ज़ोर देकर उठें। 10 बार, आराम, फिर दोहराएँ।"]],
+ ["muscle","pu",["Push-up","पुश-अप"],["3 sets of 8","8 के 3 सेट"],["Hands under shoulders, knees or toes on the floor.|हाथ कंधों के नीचे, घुटने या पंजे ज़मीन पर।","Lower your chest with your body straight.|शरीर सीधा रखते हुए छाती नीचे लाएँ।","Push up again. Rest between sets.|वापस ऊपर आएँ। सेट के बीच आराम करें।"]],
+ ["muscle","rw",["Dumbbell Row","डम्बल रो"],["3 sets of 10 each","हर हाथ 10 के 3 सेट"],["Rest one hand on a bench, back flat.|एक हाथ बेंच पर रखें, पीठ सीधी।","Pull a light weight towards your hip.|हल्का वज़न कूल्हे की ओर खींचें।","Lower slowly, then change sides.|धीरे नीचे लाएँ, फिर दूसरी ओर करें।"]],
+ ["care","ap",["Ankle Pumps","टखने की कसरत"],["15 times","15 बार"],["Sit or lie comfortably.|आराम से बैठें या लेटें।","Point your toes away from you.|पंजे आगे की ओर करें।","Pull them back towards you. Repeat 15 times.|पंजे अपनी ओर खींचें। 15 बार करें।"]],
+ ["care","ey",["Eye Break","आँखों को आराम"],["5 times","5 बार"],["Look away from your screen.|स्क्रीन से नज़र हटाएँ।","Look at something about 6 metres away for 20 seconds.|लगभग 6 मीटर दूर की चीज़ 20 सेकंड देखें।","Blink slowly a few times.|कुछ बार धीरे पलकें झपकाएँ।"]],
+ ["care","bl",["Supported Balance","सहारे से संतुलन"],["3 each leg","हर पैर 3 बार"],["Hold a heavy table with both hands.|भारी मेज़ को दोनों हाथों से पकड़ें।","Lift one foot slightly for up to 10 seconds.|एक पैर थोड़ा उठाकर 10 सेकंड तक रुकें।","Lower it and change legs.|पैर नीचे रखें और बदलें।"]]
+].forEach(function (m) {
+  function x(k) { return { n: m[2][k], r: m[3][k], st: m[4].map(function (s) { return s.split("|")[k]; }), av: ["Stop if you feel pain, dizziness or breathlessness.","दर्द, चक्कर या साँस फूले तो रुकें।"][k] }; }
+  EX.push({ id: m[1], a: [m[0]], e: "💪", sec: 20, cal: "5 min", en: x(0), hi: x(1) });
+});
+var fall, CT, slide;
+function newCatch() {
+  clearInterval(CT); fall = { b: 150, x: 160, y: 0, s: 0, n: 0 };
+  CT = setInterval(function () {
+    var c = document.getElementById("catch"); if (!c) return clearInterval(CT);
+    var g = c.getContext("2d"), f = fall; f.y += 3;
+    if (f.y > 170) { if (Math.abs(f.x - f.b) < 35) f.s++; f.n++; f.y = 0; f.x = 20 + Math.random() * 280; }
+    g.fillStyle = "#e3f3ff"; g.fillRect(0,0,320,200); g.fillStyle = "#e8710a"; g.beginPath(); g.arc(f.x, f.y, 10, 0, 7); g.fill();
+    g.fillStyle = "#176b45"; g.fillRect(f.b - 30, 180, 60, 12); g.fillText(f.s + " / " + f.n, 10, 14);
+    if (f.n >= 10) { clearInterval(CT); toast(L("Game over. Score: ", "खेल ख़त्म। अंक: ") + f.s); }
+  }, 40);
+}
+function basket(d) { if (fall) fall.b = Math.max(30, Math.min(290, fall.b + d)); }
+function newSlide() {
+  slide = [1,2,3,4,5,6,7,8,0];
+  for (var i = 0; i < 80; i++) { var e = slide.indexOf(0), o = [e-3, e+3, e%3 ? e-1 : -1, e%3 < 2 ? e+1 : -1].filter(function (k) { return k >= 0 && k < 9; }); swap(o[Math.random() * o.length | 0]); }
+  drawSlide();
+}
+function swap(k) { var e = slide.indexOf(0); slide[e] = slide[k]; slide[k] = 0; }
+function tapSlide(k) { var d = Math.abs(k - slide.indexOf(0)), same = (k / 3 | 0) === (slide.indexOf(0) / 3 | 0); if (d === 3 || d === 1 && same) { swap(k); drawSlide(); if (slide.join("") === "123456780") toast(L("Solved!", "हल हो गया!")); } }
+function drawSlide() { document.getElementById("slide").innerHTML = '<div class="grid">' + slide.map(function (n, i) { return '<button class="btn" aria-label="' + (n || L("Empty", "खाली")) + '" onclick="tapSlide(' + i + ')">' + (n || "&nbsp;") + '</button>'; }).join("") + '</div>'; }
+function pad(list) { return '<div class="grid">' + list.map(function (b) { return '<button class="btn" onclick="' + b[1] + '">' + b[0] + '</button>'; }).join("") + '</div>'; }
+(function () {
+  var draw = render;
+  render = function () {
+    draw(); clearInterval(CT);
+    if (state.screen || state.tab !== "fun") return;
+    document.querySelector("#app .view .disc").insertAdjacentHTML("beforebegin",
+      '<div class="card"><h2>' + L("Catch the orange (2D)", "संतरा पकड़ें") + '</h2><canvas id="catch" width="320" height="200"></canvas>' + pad([[L("Left","बाएँ"),"basket(-40)"],[L("Start","शुरू"),"newCatch()"],[L("Right","दाएँ"),"basket(40)"]]) + '</div>' +
+      '<div class="card"><h2>' + L("Sliding number puzzle", "संख्या खिसकाने की पहेली") + '</h2><div id="slide"></div><button class="btn soft" onclick="newSlide()">' + L("Shuffle", "मिलाएँ") + '</button></div>');
+    newSlide();
+  };
+})();
+/* ===== Better games, search, data copy ===== */
+function best(k, v, low) { var b = store("best") || {}; if (v !== undefined && (b[k] === undefined || (low ? v < b[k] : v > b[k]))) { b[k] = v; store("best", b); } return b[k] === undefined ? "–" : b[k]; }
+/* Catch: drag to move, speeds up, 3 lives */
+newCatch = function () {
+  clearInterval(CT); fall = { b: 160, x: 160, y: 0, s: 0, life: 3 };
+  CT = setInterval(function () {
+    var c = document.getElementById("catch"); if (!c) return clearInterval(CT), CT = 0;
+    var g = c.getContext("2d"), f = fall; f.y += 2.5 + f.s / 5;
+    if (f.y > 180) { if (Math.abs(f.x - f.b) < 38) { f.s++; chime(); } else f.life--; f.y = 0; f.x = 20 + Math.random() * 280; }
+    g.fillStyle = "#e3f3ff"; g.fillRect(0,0,320,200); g.fillStyle = "#e8710a"; g.beginPath(); g.arc(f.x, f.y, 11, 0, 7); g.fill();
+    g.fillStyle = "#176b45"; g.fillRect(f.b - 30, 180, 60, 14); g.font = "14px sans-serif";
+    g.fillText(L("Score ", "अंक ") + f.s + "   " + L("Lives ", "मौके ") + f.life + "   " + L("Best ", "सर्वश्रेष्ठ ") + best("catch", f.s), 8, 18);
+    if (f.life < 1) { clearInterval(CT); CT = 0; toast(L("Game over. Score: ", "खेल ख़त्म। अंक: ") + f.s); }
+  }, 30);
+};
+document.addEventListener("pointermove", function (e) { if (e.target.id === "catch" && fall) { var r = e.target.getBoundingClientRect(); fall.b = (e.clientX - r.left) * 320 / r.width; } });
+/* Noughts and crosses: computer wins or blocks when it can */
+playXO = function (i) {
+  if (XO[i] || win("X") || win("O")) return;
+  XO[i] = "X";
+  if (win("X")) return drawXO(L("You win!", "आप जीत गए!"));
+  var free = XO.map(function (c, k) { return c ? -1 : k; }).filter(function (k) { return k > -1; });
+  if (!free.length) return drawXO(L("Draw", "बराबरी"));
+  function finds(c) { return free.filter(function (k) { XO[k] = c; var w = win(c); XO[k] = ""; return w; })[0]; }
+  var m = finds("O"); if (m === undefined) m = finds("X"); if (m === undefined) m = XO[4] ? free[Math.random() * free.length | 0] : 4;
+  XO[m] = "O"; drawXO(win("O") ? L("Computer wins", "कंप्यूटर जीता") : "");
+};
+function findEx(q) { q = q.toLowerCase(); document.querySelectorAll("#app .ex-item").forEach(function (b) { b.style.display = b.textContent.toLowerCase().indexOf(q) > -1 ? "" : "none"; }); }
+function copyData() {
+  var o = {}; Object.keys(localStorage).forEach(function (k) { if (k.indexOf("ss_") === 0) o[k] = localStorage.getItem(k); });
+  var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(o, null, 2)], { type: "application/json" })); a.download = "sehat-saathi-data.json"; a.click();
+}
+(function () {
+  var draw = render;
+  render = function () {
+    draw(); if (state.screen) return;
+    var v = document.querySelector("#app .view");
+    if (state.tab === "exercises") v.querySelector(".pills").insertAdjacentHTML("beforebegin", '<input style="margin-bottom:10px" aria-label="' + L("Search exercises", "व्यायाम खोजें") + '" placeholder="' + L("Search exercises", "व्यायाम खोजें") + '" oninput="findEx(this.value)">');
+    if (state.tab === "more") v.querySelector(".disc").insertAdjacentHTML("beforebegin", '<button class="btn soft" style="margin-top:12px" onclick="copyData()">' + L("Download a copy of my data", "मेरे डेटा की कॉपी डाउनलोड करें") + '</button><p class="sub">' + L("The file holds your health details. Keep it private.", "इस फ़ाइल में आपकी सेहत की जानकारी है। इसे निजी रखें।") + '</p>');
+  };
+})();
+/* ===== Fun hub: one activity at a time ===== */
+var game = null, SN, snake, dir, nextDir, food, G2, seq = [], pos = 0, showing = false, run = 0;
+function newSnake() {
+  clearInterval(SN); snake = [[5,8],[4,8],[3,8]]; dir = nextDir = [1,0]; food = [11,8];
+  SN = setInterval(function () {
+    var c = document.getElementById("snake"); if (!c) return clearInterval(SN), SN = 0;
+    dir = nextDir; var h = [snake[0][0] + dir[0], snake[0][1] + dir[1]], eat = h[0] === food[0] && h[1] === food[1];
+    function on(p) { return snake.some(function (s) { return s[0] === p[0] && s[1] === p[1]; }); }
+    if (!eat) snake.pop();
+    if (h[0] < 0 || h[1] < 0 || h[0] > 15 || h[1] > 15 || on(h)) { clearInterval(SN); SN = 0; return toast(L("Game over. Score: ", "खेल ख़त्म। अंक: ") + (snake.length - 2)); }
+    snake.unshift(h);
+    if (eat) { chime(); do { food = [Math.random() * 16 | 0, Math.random() * 16 | 0]; } while (on(food)); }
+    var g = c.getContext("2d"); g.fillStyle = "#e0f2e8"; g.fillRect(0,0,320,320);
+    g.fillStyle = "#176b45"; snake.forEach(function (s) { g.fillRect(s[0] * 20 + 1, s[1] * 20 + 1, 18, 18); });
+    g.fillStyle = "#e8710a"; g.beginPath(); g.arc(food[0] * 20 + 10, food[1] * 20 + 10, 9, 0, 7); g.fill();
+    var sc = snake.length - 3; g.fillStyle = "#10261e"; g.font = "14px sans-serif"; g.fillText(L("Score ", "अंक ") + sc + "   " + L("Best ", "सर्वश्रेष्ठ ") + best("snake", sc), 8, 16);
+  }, 230);
+}
+function add2() { var f = G2.map(function (v, i) { return v ? -1 : i; }).filter(function (i) { return i > -1; }); if (f.length) G2[f[Math.random() * f.length | 0]] = Math.random() < .9 ? 2 : 4; }
+function new2048() { G2 = []; for (var i = 0; i < 16; i++) G2[i] = 0; add2(); add2(); draw2048(); }
+function draw2048() {
+  var m = Math.max.apply(null, G2);
+  document.getElementById("g2048").innerHTML = '<div class="grid four">' + G2.map(function (v) { return '<div class="cell" style="background:hsl(38,90%,' + (v ? Math.max(45, 92 - Math.log2(v) * 5) : 96) + '%)">' + (v || "") + '</div>'; }).join("") + '</div><p>' + L("Highest tile: ", "सबसे बड़ा अंक: ") + m + ". " + L("Best: ", "सर्वश्रेष्ठ: ") + best("2048", m) + '</p>';
+}
+function slide2048(dx, dy) {
+  var moved = false;
+  for (var n = 0; n < 4; n++) {
+    var ids = [0,1,2,3].map(function (k) { var j = dx + dy > 0 ? 3 - k : k; return dx ? n * 4 + j : j * 4 + n; });
+    var a = ids.map(function (i) { return G2[i]; }).filter(Boolean), out = [];
+    for (var k = 0; k < a.length; k++) { if (a[k] === a[k + 1]) { out.push(a[k] * 2); k++; } else out.push(a[k]); }
+    ids.forEach(function (i, k) { var v = out[k] || 0; if (G2[i] !== v) moved = true; G2[i] = v; });
+  }
+  if (moved) add2();
+  draw2048();
+  if (G2.every(function (v, i) { return v && (i % 4 === 3 || v !== G2[i + 1]) && (i > 11 || v !== G2[i + 4]); })) toast(L("No moves left", "कोई चाल नहीं बची"));
+}
+function steer(x, y) {
+  if (game === "snake") { if (x !== -dir[0] || y !== -dir[1]) nextDir = [x, y]; }
+  else if (game === "g2048") slide2048(x, y);
+}
+var HUE = [0, 120, 210, 45];
+function flash(i) { var b = document.getElementById("p" + i); if (!b) return; b.style.opacity = 1; setTimeout(function () { b.style.opacity = .45; }, 400); }
+function playSeq() { var my = ++run; showing = true; pos = 0; seq.forEach(function (s, k) { setTimeout(function () { if (my === run) { flash(s); if (k === seq.length - 1) showing = false; } }, 700 * (k + 1)); }); }
+function nextRound() { seq.push(Math.random() * 4 | 0); document.getElementById("round").textContent = L("Round ", "दौर ") + seq.length + ". " + L("Best: ", "सर्वश्रेष्ठ: ") + best("pattern", seq.length - 1); playSeq(); }
+function newPattern() { seq = []; nextRound(); }
+function hit(i) {
+  if (showing || !seq.length) return; flash(i);
+  if (seq[pos] !== i) { toast(L("Wrong one. Start again", "ग़लत। फिर शुरू करें")); seq = []; return; }
+  if (++pos === seq.length) { best("pattern", seq.length); showing = true; var my = ++run; setTimeout(function () { if (my === run) nextRound(); }, 800); }
+}
+function btn(t, f) { return '<button class="btn soft" onclick="' + f + '">' + t + '</button>'; }
+function arrows() { return pad([["",""],[L("Up","ऊपर"),"steer(0,-1)"],["",""],[L("Left","बाएँ"),"steer(-1,0)"],[L("Down","नीचे"),"steer(0,1)"],[L("Right","दाएँ"),"steer(1,0)"]]).replace(/<button class="btn" onclick=""><\/button>/g, "<span></span>"); }
+var ACT = {
+  snake: ["Games","Snake","साँप का खेल", function () { return '<canvas id="snake" class="swipe" width="320" height="320"></canvas><p>' + L("Click to start. The snake follows your mouse or finger.","शुरू करने के लिए क्लिक करें। साँप माउस या उँगली के पीछे चलता है।") + '</p>'; }, function () { ready("snake"); }],
+  catcher: ["Games","Catch the orange","संतरा पकड़ें", function () { return '<canvas id="catch" width="320" height="200"></canvas><p>' + L("Click to start. Move the mouse or finger to move the basket.","शुरू करने के लिए क्लिक करें। टोकरी को माउस या उँगली से खिसकाएँ।") + '</p>'; }, function () { ready("catch"); }],
+  xo: ["Games","Noughts and crosses","काटा-ज़ीरो", function () { return '<div id="xo"></div>' + btn(L("New game","नया खेल"), "newXO()"); }, function () { newXO(); }],
+  g2048: ["Puzzles","2048","2048", function () { return '<p>' + L("Drag on the board to join equal numbers.","एक जैसे अंक जोड़ने के लिए बोर्ड पर खींचें।") + '</p><div id="g2048" class="swipe"></div>' + btn(L("New game","नया खेल"), "new2048()"); }, function () { new2048(); }],
+  slide: ["Puzzles","Sliding numbers","संख्या पहेली", function () { return '<div id="slide"></div>' + btn(L("Shuffle","मिलाएँ"), "newSlide()"); }, function () { newSlide(); }],
+  pairs: ["Puzzles","Find the pairs","जोड़े मिलाएँ", function () { return '<div id="game"></div>' + btn(L("New game","नया खेल"), "newGame()"); }, function () { newGame(); }],
+  pattern: ["Puzzles","Repeat the pattern","क्रम दोहराएँ", function () { return '<p id="round" aria-live="polite"></p><div class="grid two">' + [["Red","लाल"],["Green","हरा"],["Blue","नीला"],["Yellow","पीला"]].map(function (c, i) { return '<button id="p' + i + '" class="pat" style="background:hsl(' + HUE[i] + ',80%,45%)" onclick="hit(' + i + ')">' + L(c[0], c[1]) + '</button>'; }).join("") + '</div>' + btn(L("Start","शुरू"), "newPattern()"); }],
+  num: ["Puzzles","1 to 9 in order","1 से 9 क्रम से", function () { return '<div id="num"></div>' + btn(L("New game","नया खेल"), "newNum()"); }, function () { newNum(); }],
+  quiz: ["Puzzles","Quick quiz","छोटी क्विज़", function () { return '<div id="quiz"></div>'; }, function () { drawQuiz(); }],
+  sit: ["Relax","Quiet sitting","शांत ध्यान", function () { return '<p id="med" style="font-size:2rem">0:00</p>' + pad([1,3,5].map(function (m) { return [m + L(" min"," मिनट"), "meditate(" + m + ")"]; })); }],
+  ideas: ["Relax","Something to do","आज क्या करें", function () { return '<p id="idea"></p>' + btn(L("Show another idea","दूसरा सुझाव"), "idea()"); }, function () { idea(); }]
+};
+var LOOK = { snake:[140,'game'], catcher:[20,'sun'], xo:[260,'game'], g2048:[35,'chart'], slide:[200,'cal'], pairs:[320,'heart'], pattern:[280,'sound'], num:[170,'clock'], quiz:[220,'meh'], sit:[190,'air'], ideas:[350,'smile'] };
+function openGame(k) { game = k; run++; clearInterval(SN); clearInterval(CT); SN = CT = 0; seq = []; render(); window.scrollTo(0, 0); }
+function viewHub() {
+  if (game) { var a = ACT[game]; return '<button class="chip-btn" onclick="openGame(null)">' + L("All activities","सभी खेल") + '</button><div class="card" style="margin-top:12px"><h2>' + L(a[1], a[2]) + '</h2>' + a[3]() + '</div>'; }
+  var names = { Games: "खेल", Puzzles: "पहेलियाँ", Relax: "आराम" };
+  return '<h1>' + L("Free time","खाली समय") + '</h1>' + Object.keys(names).map(function (s) {
+    return '<h2>' + L(s, names[s]) + '</h2><div class="tiles">' + Object.keys(ACT).filter(function (k) { return ACT[k][0] === s; }).map(function (k) { var x = LOOK[k]; return '<button class="tile-g" style="--h:' + x[0] + '" onclick="openGame(\'' + k + '\')">' + svg(x[1]) + '<span>' + L(ACT[k][1], ACT[k][2]) + '</span></button>'; }).join("") + '</div>';
+  }).join("");
+}
+var sx, sy;
+document.addEventListener("pointerdown", function (e) { sx = e.clientX; sy = e.clientY; down = e.target;
+  if (e.target.id === "snake") { if (!SN) newSnake(); point(e); }
+  if (e.target.id === "catch" && !CT) newCatch();
+});
+document.addEventListener("pointermove", function (e) { if (e.target.id === "snake" && SN) point(e); });
+var down;
+function point(e) {
+  var r = e.target.getBoundingClientRect(), h = snake[0];
+  var dx = (e.clientX - r.left) * 16 / r.width - h[0] - .5, dy = (e.clientY - r.top) * 16 / r.height - h[1] - .5;
+  var a = [Math.sign(dx), 0], b = [0, Math.sign(dy)], o = Math.abs(dx) > Math.abs(dy) ? [a, b] : [b, a];
+  for (var i = 0; i < 2; i++) { var d = o[i]; if ((d[0] || d[1]) && !(d[0] === -dir[0] && d[1] === -dir[1])) { nextDir = d; return; } }
+}
+function ready(id) {
+  var c = document.getElementById(id), g = c.getContext("2d");
+  g.fillStyle = "#e0f2e8"; g.fillRect(0, 0, c.width, c.height);
+  g.fillStyle = "#10261e"; g.font = "20px sans-serif"; g.textAlign = "center"; g.fillText(L("Click to start", "शुरू करने के लिए क्लिक करें"), c.width / 2, c.height / 2); g.textAlign = "left";
+}
+document.addEventListener("pointerup", function (e) {
+  var dx = e.clientX - sx, dy = e.clientY - sy;
+  if (!down || !down.closest("#g2048") || Math.max(Math.abs(dx), Math.abs(dy)) < 25) return;
+  if (Math.abs(dx) > Math.abs(dy)) steer(Math.sign(dx), 0); else steer(0, Math.sign(dy));
+});
+document.addEventListener("keydown", function (e) {
+  var m = { ArrowUp: [0,-1], ArrowDown: [0,1], ArrowLeft: [-1,0], ArrowRight: [1,0] }[e.key];
+  if (m && document.querySelector(".swipe")) { e.preventDefault(); steer(m[0], m[1]); }
+});
+(function () {
+  var draw = render;
+  render = function () {
+    draw(); clearInterval(SN);
+    if (state.screen || state.tab !== "fun") { game = null; run++; return; }
+    clearInterval(CT);
+    document.querySelector("#app .view").innerHTML = viewHub() + '<p class="disc">' + t("disc") + '</p>';
+    if (game && ACT[game][4]) ACT[game][4]();
+  };
+})();
+(function () {
+  var draw = render;
+  render = function () { draw(); if (!state.screen && state.tab !== "fun") document.querySelector("#app .view").setAttribute("data-cols", ""); };
+})();
+/* ===== Tell family when a medicine is ticked ===== */
+var lastMsg = "";
+function famNumber() {
+  var n = String((store("contacts") || {}).famP || "").replace(/\D/g, "").replace(/^0+/, "");
+  if (n.length === 10) n = "91" + n;
+  return n.length >= 11 && n.length <= 15 ? n : "";
+}
+function waLink() { return "https://wa.me/" + famNumber() + "?text=" + encodeURIComponent(lastMsg); }
+(function () {
+  var tick = toggleMed, draw = render;
+  toggleMed = function (id) {
+    tick(id); lastMsg = "";
+    if (isMedTaken(id)) {
+      var m = getMeds().filter(function (x) { return x.id === id; })[0];
+      var at = new Date().toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" });
+      var who = (store("profile") || {}).name || L("Your parent", "आपके माता-पिता");
+      lastMsg = who + L(" marked this medicine as taken: ", " ने यह दवा ली हुई दर्ज की: ") + m.name + " (" + at + ")";
+      if (famNumber()) window.open(waLink(), "_blank");
+    }
+    render();
+  };
+  render = function () {
+    draw();
+    if (state.screen || state.tab !== "health") return;
+    var c = store("contacts") || {}, h = '<div class="card"><h2>' + L("Tell my son or daughter", "बेटे या बेटी को बताएँ") + '</h2><label>' + L("Their WhatsApp number", "उनका WhatsApp नंबर") + '<input type="tel" value="' + esc(c.famP) + '" onchange="saveC(\'famP\',this.value);render()"></label>';
+    if (lastMsg) h += famNumber()
+      ? '<p role="status"><b>' + L("Now press Send in WhatsApp.", "अब WhatsApp में Send दबाएँ।") + '</b></p><a class="btn pri" target="_blank" rel="noopener" href="' + waLink() + '">' + L("Open WhatsApp again", "WhatsApp फिर खोलें") + '</a><a class="btn" style="margin-top:8px" href="sms:+' + famNumber() + '?body=' + encodeURIComponent(lastMsg) + '">' + L("Send by SMS instead", "SMS से भेजें") + '</a>'
+      : '<p role="alert"><b>' + L("Family not told yet. Add their number above, then tick the medicine again.", "परिवार को अभी नहीं बताया गया। ऊपर नंबर भरें, फिर दवा पर दोबारा निशान लगाएँ।") + '</b></p>';
+    document.querySelector("#app .view h1").insertAdjacentHTML("afterend", h + '</div>');
+  };
+})();
+/* ===== Care hub ===== */
+var sec = null, answer2 = "", triage = "";
+function val(id) { return document.getElementById(id).value.trim(); }
+function push(k, o) { var a = store(k) || []; a.push(o); store(k, a); render(); }
+function drop(k, i) { var a = store(k) || []; a.splice(i, 1); store(k, a); render(); }
+function openSec(s) { sec = s; answer2 = triage = ""; state.screen = null; state.tab = "care"; render(); window.scrollTo(0, 0); }
+function field(id, en, hi, type) { return '<label>' + L(en, hi) + '<input id="' + id + '" type="' + (type || "text") + '"></label>'; }
+function act(label, fn) { return '<button class="btn pri" style="margin-top:10px" onclick="' + fn + '">' + label + '</button>'; }
+function list(k, show) { return (store(k) || []).map(function (x, i) { return '<p>' + esc(show(x)) + ' <button class="chip-btn" onclick="drop(\'' + k + '\',' + i + ')">' + L("Remove", "हटाएँ") + '</button></p>'; }).join(""); }
+function addAppt() { if (!val("ad") || !val("an")) return toast(L("Enter doctor and date", "डॉक्टर और तारीख भरें")); push("appts", { n: val("an"), d: val("ad") }); }
+function addFam() { if (!val("fn")) return toast(L("Enter a name", "नाम भरें")); push("family", { n: val("fn"), a: val("fa"), b: val("fb"), c: val("fc") }); }
+function saveDay() { var d = store("daily") || {}; d[dk()] = { s: val("ds"), m: val("dm") }; store("daily", d); toast(L("Saved", "सहेजा गया")); render(); }
+var RED = [["Chest pain or pressure","सीने में दर्द या दबाव"],["Difficulty breathing","साँस लेने में तकलीफ़"],["Face drooping, arm weakness or unclear speech","चेहरा लटकना, हाथ में कमज़ोरी या अस्पष्ट बोली"],["Fainting or new confusion","बेहोशी या अचानक भ्रम"],["Heavy bleeding","ज़्यादा खून बहना"],["Sudden severe headache","अचानक तेज़ सिरदर्द"]];
+var MILD = [["Fever","बुखार"],["Cough or cold","खाँसी या ज़ुकाम"],["Stomach upset","पेट ख़राब"],["Body or joint pain","बदन या जोड़ों में दर्द"]];
+function check() {
+  var on = [].map.call(document.querySelectorAll(".sym:checked"), function (b) { return b.value; });
+  triage = on.indexOf("r") > -1 ? L("This may be an emergency. Call 112 or 108 now.", "यह आपात स्थिति हो सकती है। अभी 112 या 108 पर कॉल करें।") : on.length ? L("Speak to a doctor, today if you are elderly, unwell or getting worse. Call 112 if any emergency sign appears.", "डॉक्टर से बात करें, बुज़ुर्ग हों, तबीयत ज़्यादा ख़राब हो या बिगड़ रही हो तो आज ही। कोई आपात लक्षण दिखे तो 112 पर कॉल करें।") : L("Nothing is ticked. This does not mean all is well. If you feel unwell, see a doctor.", "कुछ नहीं चुना गया। इसका मतलब यह नहीं कि सब ठीक है। तबीयत ख़राब लगे तो डॉक्टर को दिखाएँ।");
+  document.getElementById("tri").textContent = triage; speak(triage);
+}
+function ask() {
+  var q = val("q").toLowerCase();
+  var K = [[/suicid|kill|die|harm|आत्महत्या|मरना/, ["You deserve support right now. Call Tele-MANAS 14416, or 112 if you are in danger, and ask someone to stay with you.","आपको अभी साथ की ज़रूरत है। टेली-मानस 14416, या ख़तरा हो तो 112 पर कॉल करें, और किसी को अपने पास बुलाएँ।"]],
+   [/chest|breath|faint|stroke|bleed|सीने|साँस|बेहोश/, ["This may be an emergency. Call 112 or 108 now.","यह आपात स्थिति हो सकती है। अभी 112 या 108 पर कॉल करें।"]],
+   [/water|पानी/, ["Sip water through the day. If a doctor has limited your fluids, follow that limit.","दिन भर थोड़ा-थोड़ा पानी पिएँ। डॉक्टर ने सीमा तय की हो तो वही मानें।"]],
+   [/sleep|नींद/, ["Keep fixed sleep and wake times and avoid screens before bed.","सोने-जागने का समय तय रखें और सोने से पहले स्क्रीन से बचें।"]],
+   [/medic|tablet|दवा/, ["Take medicines only as your doctor advised. Ask a doctor or pharmacist about missed or extra doses.","दवा डॉक्टर की सलाह से ही लें। छूटी या ज़्यादा खुराक पर डॉक्टर या फार्मासिस्ट से पूछें।"]],
+   [/exercise|walk|व्यायाम/, ["Start gently and stop if you feel pain or dizziness. See the Move tab.","धीरे शुरू करें, दर्द या चक्कर हो तो रुकें। व्यायाम टैब देखें।"]]];
+  var hit = K.filter(function (k) { return k[0].test(q); })[0];
+  answer2 = hit ? L(hit[1][0], hit[1][1]) : L("I only know a few topics: water, sleep, medicines and exercise. Please ask a doctor.", "मुझे कुछ ही विषय पता हैं: पानी, नींद, दवा और व्यायाम। कृपया डॉक्टर से पूछें।");
+  document.getElementById("ans").textContent = answer2; speak(answer2);
+}
+function listen() {
+  var R = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!R) return toast(L("Voice commands do not work in this browser", "इस ब्राउज़र में आवाज़ के आदेश नहीं चलते"));
+  var r = new R(); r.lang = state.lang === "hi" ? "hi-IN" : "en-IN";
+  r.onresult = function (e) {
+    var s = e.results[0][0].transcript.toLowerCase();
+    var m = [[/home|होम/,"home"],[/exercise|व्यायाम/,"exercises"],[/health|medicine|दवा|सेहत/,"health"],[/help|emergency|मदद/,"help"],[/game|fun|खेल/,"fun"]].filter(function (x) { return x[0].test(s); })[0];
+    if (m) setTab(m[1]); else toast(L("Say home, exercise, medicine, help or game", "होम, व्यायाम, दवा, मदद या खेल बोलें"));
+  };
+  r.onerror = function () { toast(L("Could not hear. Check microphone permission.", "सुनाई नहीं दिया। माइक की अनुमति जाँचें।")); };
+  r.start();
+}
+function report() {
+  var d = (store("daily") || {})[dk()] || {}, p = store("profile") || {};
+  return [L("Health report", "सेहत रिपोर्ट") + " " + dk(), (p.name || ""), L("Water glasses: ", "पानी के गिलास: ") + getWater(), L("Exercises done: ", "व्यायाम: ") + todayDone().length, L("Sleep hours: ", "नींद (घंटे): ") + ((store("sleep") || {})[dk()] || "–"), L("Steps (typed by you): ", "कदम (आपके भरे): ") + (d.s || "–"), L("Mood: ", "मन: ") + (d.m || "–")].join("\n");
+}
+function getReport() { var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([report()], { type: "text/plain;charset=utf-8" })); a.download = "health-report.txt"; a.click(); }
+var SEC = {
+ dash: [["Health dashboard and report","सेहत डैशबोर्ड और रिपोर्ट"], function () { return '<pre style="white-space:pre-wrap;font:inherit">' + esc(report()) + '</pre>' + act(L("Download report", "रिपोर्ट डाउनलोड करें"), "getReport()"); }],
+ daily: [["Daily health tracker","रोज़ का हेल्थ ट्रैकर"], function () { return field("ds", "Steps today (from your phone or watch)", "आज के कदम (फ़ोन या घड़ी से)", "number") + '<label>' + L("How do you feel?", "कैसा महसूस कर रहे हैं?") + '<select id="dm">' + [["Good","अच्छा"],["Okay","ठीक"],["Low","उदास"]].map(function (m) { return '<option>' + L(m[0], m[1]) + '</option>'; }).join("") + '</select></label>' + act(L("Save today", "आज का सहेजें"), "saveDay()"); }],
+ appt: [["Doctor appointments","डॉक्टर अपॉइंटमेंट"], function () { return '<p>' + L("This notes your visit. It does not book with the clinic.", "यह सिर्फ़ मुलाक़ात लिखता है, क्लिनिक में बुकिंग नहीं करता।") + '</p>' + list("appts", function (x) { return x.d + " " + x.n; }) + field("an", "Doctor or clinic", "डॉक्टर या क्लिनिक") + field("ad", "Date", "तारीख", "date") + act(L("Save appointment", "अपॉइंटमेंट सहेजें"), "addAppt()"); }],
+ sym: [["Symptom checker","लक्षण जाँच"], function () { return '<p>' + L("This is not a diagnosis. Tick what you feel.", "यह निदान नहीं है। जो महसूस हो उस पर निशान लगाएँ।") + '</p>' + RED.concat(MILD).map(function (s, i) { return '<label><input type="checkbox" class="sym" style="width:auto" value="' + (i < RED.length ? "r" : "m") + '"> ' + L(s[0], s[1]) + '</label>'; }).join("") + act(L("Check", "जाँचें"), "check()") + '<p id="tri" role="alert"><b></b></p>'; }],
+ bot: [["Health assistant and voice","हेल्थ सहायक और आवाज़"], function () { return '<p>' + L("A simple offline helper with fixed answers, not real AI.", "तय जवाबों वाला साधारण सहायक, असली AI नहीं।") + '</p>' + field("q", "Your question", "आपका सवाल") + act(L("Ask", "पूछें"), "ask()") + '<p id="ans" aria-live="polite"></p>' + act(L("Speak a command", "बोलकर आदेश दें"), "listen()"); }],
+ doc: [["Online consultation","ऑनलाइन डॉक्टर सलाह"], function () { return '<p>' + L("eSanjeevani is the Government of India's free telemedicine service. It opens outside this app.", "ई-संजीवनी भारत सरकार की मुफ़्त टेलीमेडिसिन सेवा है। यह इस ऐप के बाहर खुलती है।") + '</p><a class="btn pri" target="_blank" rel="noopener" href="https://esanjeevani.mohfw.gov.in/">' + L("Open eSanjeevani", "ई-संजीवनी खोलें") + '</a>'; }],
+ fam: [["Family health profiles","परिवार की हेल्थ प्रोफ़ाइल"], function () { return list("family", function (x) { return [x.n, x.a, x.b, x.c].filter(Boolean).join(", "); }) + field("fn", "Name", "नाम") + field("fa", "Age", "उम्र", "number") + field("fb", "Blood group", "रक्त समूह") + field("fc", "Conditions or allergies", "बीमारी या एलर्जी") + act(L("Add family member", "सदस्य जोड़ें"), "addFam()"); }],
+ mind: [["Mental wellness and therapy guide","मन की सेहत और थेरेपी गाइड"], function () { return fold(L("Calm yourself", "मन शांत करें"), [L("Name five things you see, four you can touch, three you hear.", "पाँच दिखती, चार छूने वाली और तीन सुनाई देती चीज़ें बताएँ।"), L("Breathe out slowly, longer than you breathe in.", "साँस लेने से लंबा समय साँस छोड़ने में लगाएँ।")]) + fold(L("About talk therapy", "बातचीत से इलाज"), [L("A trained therapist helps you understand thoughts and habits. This app is not therapy.", "प्रशिक्षित थेरेपिस्ट विचार और आदतें समझने में मदद करते हैं। यह ऐप थेरेपी नहीं है।"), L("Seek help if low mood or worry lasts two weeks or affects daily life. Sooner is fine too.", "उदासी या चिंता दो हफ़्ते रहे या रोज़ का जीवन बिगाड़े तो मदद लें। पहले लेना भी ठीक है।")]) + '<a class="btn pri" href="tel:14416">Tele-MANAS 14416</a>'; }],
+ sos: [["Emergency SOS","आपातकालीन SOS"], function () { return '<a class="btn red" href="tel:112">112</a><a class="btn red" style="margin-top:8px" href="tel:108">' + L("Ambulance 108", "एम्बुलेंस 108") + '</a><p>' + L("These open the phone dialler. No alert is sent by itself.", "ये फ़ोन का डायलर खोलते हैं। अपने आप कोई अलर्ट नहीं जाता।") + '</p>'; }]
+};
+(function () {
+  var draw = render;
+  render = function () {
+    draw();
+    var v = document.querySelector("#app .view");
+    if (state.screen) return;
+    if (state.tab === "home") {
+      var soon = new Date(); soon.setDate(soon.getDate() + 1);
+      var due = (store("appts") || []).filter(function (x) { var d = new Date(x.d + "T00:00"); return dk(d) === dk() || dk(d) === dk(soon); });
+      v.insertAdjacentHTML("afterbegin", (due.length ? '<p class="warn-box">' + L("Doctor visit: ", "डॉक्टर से मुलाक़ात: ") + due.map(function (x) { return esc(x.d + " " + x.n); }).join(", ") + '</p>' : "") + '<button class="btn pri" style="margin-bottom:12px" onclick="openSec(null)">' + L("Health services", "स्वास्थ्य सेवाएँ") + '</button>');
+    }
+    if (state.tab === "care") {
+      v.removeAttribute("data-cols");
+      v.innerHTML = (sec ? '<button class="chip-btn" onclick="openSec(null)">' + L("All services", "सभी सेवाएँ") + '</button><div class="card" style="margin-top:12px"><h2>' + L(SEC[sec][0][0], SEC[sec][0][1]) + '</h2>' + SEC[sec][1]() + '</div>' : '<h1>' + L("Health services", "स्वास्थ्य सेवाएँ") + '</h1>' + Object.keys(SEC).map(function (k) { return '<button class="btn" style="margin-bottom:10px" onclick="openSec(\'' + k + '\')">' + L(SEC[k][0][0], SEC[k][0][1]) + '</button>'; }).join("")) + '<p class="disc">' + t("disc") + '</p>';
+    }
+  };
+})();
+/* ===== Posture, report help, body pain map, suggestions, rewards, family view ===== */
+var cam = null, side = 0;
+function stopCam() { if (cam) cam.getTracks().forEach(function (x) { x.stop(); }); cam = null; }
+function say(id, m) { var e = document.getElementById(id); if (e) e.textContent = m; }
+function loadPose(ok) {
+  if (window.Pose) return ok();
+  var s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/pose.js"; s.onload = ok;
+  s.onerror = function () { say("pmsg", L("Could not load. Connect to the internet.", "लोड नहीं हुआ। इंटरनेट से जुड़ें।")); }; document.head.appendChild(s);
+}
+function startPosture() {
+  stopCam(); say("pmsg", L("Loading...", "लोड हो रहा है..."));
+  loadPose(function () {
+    if (!navigator.mediaDevices) return say("pmsg", L("Camera is not available here.", "यहाँ कैमरा उपलब्ध नहीं है।"));
+    navigator.mediaDevices.getUserMedia({ video: true }).then(function (st) {
+      var v = document.getElementById("cam"); if (!v) return st.getTracks().forEach(function (x) { x.stop(); });
+      cam = st; v.srcObject = st; v.play();
+      var pose = new Pose({ locateFile: function (f) { return "https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/" + f; } });
+      pose.setOptions({ modelComplexity: 0 });
+      pose.onResults(function (r) {
+        var k = r.poseLandmarks; drawPose(k);
+        if (!k || k[11].visibility < .6 || k[12].visibility < .6) return say("pmsg", L("Sit facing the camera with both shoulders visible.", "कैमरे की ओर बैठें, दोनों कंधे दिखें।"));
+        var w = Math.abs(k[11].x - k[12].x), tilt = Math.abs(k[11].y - k[12].y) / w, head = Math.abs((k[7].x + k[8].x) / 2 - (k[11].x + k[12].x) / 2) / w;
+        say("pmsg", tilt > .12 ? L("Your shoulders look uneven. Relax and level them.", "कंधे ऊपर-नीचे लग रहे हैं। ढीला छोड़कर बराबर करें।") : head > .18 ? L("Your head is off to one side. Bring it to the centre.", "सिर एक ओर झुका है। बीच में लाएँ।") : L("Shoulders and head look level.", "कंधे और सिर सीधे लग रहे हैं।"));
+      });
+      (function loop() { if (cam !== st || !v.isConnected) return; pose.send({ image: v }).then(function () { setTimeout(loop, 200); }, function () { say("pmsg", L("Posture check stopped working.", "मुद्रा जाँच रुक गई।")); }); })();
+    }).catch(function () { say("pmsg", L("Camera permission was not given.", "कैमरे की अनुमति नहीं मिली।")); });
+  });
+}
+var TESTS = [["Haemoglobin","हीमोग्लोबिन","Carries oxygen in blood.","खून में ऑक्सीजन ले जाता है।"],["HbA1c","HbA1c","Average blood sugar over about 3 months.","लगभग 3 महीने की औसत शुगर।"],["Creatinine","क्रिएटिनिन","A waste product used to check kidney function.","गुर्दे का काम जाँचने का संकेत।"],["TSH","TSH","A signal used to check the thyroid.","थायरॉइड जाँचने का संकेत।"],["LDL cholesterol","LDL कोलेस्ट्रॉल","Cholesterol linked to heart risk.","दिल के ख़तरे से जुड़ा कोलेस्ट्रॉल।"]];
+function explain() {
+  var x = TESTS[val("tn")], v = parseFloat(val("tv")), lo = parseFloat(val("tl")), hi = parseFloat(val("th"));
+  if (isNaN(v) || !(lo < hi)) return say("ex", L("Enter your value and the range printed on your report.", "अपनी रीडिंग और रिपोर्ट पर छपी सीमा भरें।"));
+  say("ex", L(x[2], x[3]) + " " + (v < lo ? L("Your value is below the range.", "आपकी रीडिंग सीमा से कम है।") : v > hi ? L("Your value is above the range.", "आपकी रीडिंग सीमा से ज़्यादा है।") : L("Your value is within the range.", "आपकी रीडिंग सीमा के अंदर है।")) + " " + L("Show the full report to your doctor.", "पूरी रिपोर्ट डॉक्टर को दिखाएँ।"));
+}
+var PARTS = [["neck","Neck","गर्दन",35,16,30],["shoulder","Shoulders","कंधे",22,28,56],["back","Back","पीठ",33,36,34],["hands","Hands","हाथ",8,55,84],["knee","Knees","घुटने",32,76,36]];
+function pains() { return (store("pain") || {})[dk()] || []; }
+function markPain(a) { var all = store("pain") || {}, p = pains(), i = p.indexOf(a); if (i < 0) p.push(a); else p.splice(i, 1); all[dk()] = p; store("pain", all); render(); }
+function turn() { side += 180; document.getElementById("body3d").style.transform = "rotateY(" + side + "deg)"; }
+function body() {
+  function face(back) { return '<div class="face' + (back ? " back" : "") + '"><i style="left:38%;top:2%;width:24%;height:15%;border-radius:50%"></i><i style="left:28%;top:19%;width:44%;height:40%"></i><i style="left:14%;top:21%;width:12%;height:40%"></i><i style="left:74%;top:21%;width:12%;height:40%"></i><i style="left:30%;top:60%;width:18%;height:39%"></i><i style="left:52%;top:60%;width:18%;height:39%"></i>' +
+    PARTS.filter(function (p) { return back ? p[0] === "back" || p[0] === "neck" : p[0] !== "back"; }).map(function (p) { return '<button class="spot' + (pains().indexOf(p[0]) > -1 ? " on" : "") + '" style="left:' + p[3] + '%;top:' + p[4] + '%;width:' + p[5] + '%" aria-pressed="' + (pains().indexOf(p[0]) > -1) + '" onclick="markPain(\'' + p[0] + '\')">' + L(p[1], p[2]) + '</button>'; }).join("") + '</div>'; }
+  return '<div class="stage"><div id="body3d" style="transform:rotateY(' + side + 'deg)">' + face(false) + face(true) + '</div></div>' + act(L("Turn around", "घुमाएँ"), "turn()");
+}
+SEC.posture = [["Camera posture check","कैमरे से मुद्रा जाँच"], function () { return '<p>' + L("A basic check, not a medical assessment. Needs internet and camera permission. Video is not saved.", "साधारण जाँच, मेडिकल आकलन नहीं। इंटरनेट और कैमरा अनुमति चाहिए। वीडियो सहेजा नहीं जाता।") + '</p><video id="cam" muted playsinline style="width:100%;transform:scaleX(-1)"></video><p id="pmsg" aria-live="polite"></p>' + act(L("Start camera", "कैमरा चालू करें"), "startPosture()") + act(L("Stop camera", "कैमरा बंद करें"), "stopCam()"); }];
+SEC.explain = [["Medical report helper","मेडिकल रिपोर्ट सहायक"], function () { return '<p>' + L("Explains common tests with fixed text. It does not read files or use AI.", "आम जाँचें तय शब्दों में समझाता है। फ़ाइल नहीं पढ़ता, AI नहीं है।") + '</p><label>' + L("Test", "जाँच") + '<select id="tn">' + TESTS.map(function (x, i) { return '<option value="' + i + '">' + L(x[0], x[1]) + '</option>'; }).join("") + '</select></label>' + field("tv", "Your value", "आपकी रीडिंग", "number") + field("tl", "Range starts at (from report)", "सीमा की शुरुआत (रिपोर्ट से)", "number") + field("th", "Range ends at", "सीमा का अंत", "number") + act(L("Explain", "समझाएँ"), "explain()") + '<p id="ex" aria-live="polite"></p>'; }];
+SEC.pain = [["3D body pain map","3D दर्द नक्शा"], function () { return '<p>' + L("Tap where it hurts today. Severe, sudden or injury pain needs a doctor.", "जहाँ आज दर्द है वहाँ दबाएँ। तेज़, अचानक या चोट के दर्द में डॉक्टर को दिखाएँ।") + '</p>' + body(); }];
+SEC.rec = [["Suggested exercises","सुझाए गए व्यायाम"], function () {
+  var p = pains(), ids = EX.filter(function (e) { return p.length ? e.a.some(function (a) { return p.indexOf(a) > -1; }) : e.a.indexOf("muscle") < 0; }).slice(0, 4);
+  return '<p>' + L("Based on your pain map. Skip these if pain is severe or new after a fall.", "आपके दर्द नक्शे पर आधारित। तेज़ दर्द या गिरने के बाद हो तो न करें।") + '</p>' + ids.map(exRow).join(""); }];
+SEC.reward = [["Recovery progress and rewards","रिकवरी प्रगति और इनाम"], function () {
+  var n = totalExercises(), s = calcStreak(), pts = n * 10;
+  return '<p style="font-size:2rem"><b>' + pts + '</b> ' + L("points", "अंक") + '</p><p>' + L("Exercises done: ", "व्यायाम पूरे: ") + n + ". " + L("Day streak: ", "लगातार दिन: ") + s + '</p>' + [[1,"First step","पहला कदम"],[10,"Regular mover","नियमित साथी"],[30,"Champion","चैंपियन"]].map(function (b) { return '<p>' + (n >= b[0] ? "✅ " : "") + L(b[1], b[2]) + " (" + Math.min(n, b[0]) + "/" + b[0] + ")</p>"; }).join(""); }];
+SEC.famview = [["Family view","परिवार के लिए सारांश"], function () { return '<p>' + L("Today on this device. It does not update on family phones.", "इस डिवाइस का आज का हाल। परिवार के फ़ोन पर अपने आप नहीं दिखता।") + '</p><pre style="white-space:pre-wrap;font:inherit">' + esc(report()) + '</pre><a class="btn pri" target="_blank" rel="noopener" href="https://wa.me/' + famNumber() + '?text=' + encodeURIComponent(report()) + '">' + L("Send on WhatsApp", "WhatsApp पर भेजें") + '</a>'; }];
+function hear() {
+  var R = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!R) return toast(L("Voice does not work in this browser", "इस ब्राउज़र में आवाज़ नहीं चलती"));
+  var r = new R(); r.lang = state.lang === "hi" ? "hi-IN" : "en-IN"; state.voice = true;
+  r.onresult = function (e) { var q = document.getElementById("q"); if (q) { q.value = e.results[0][0].transcript; ask(); } };
+  r.onerror = function () { toast(L("Could not hear you", "सुनाई नहीं दिया")); }; r.start();
+}
+(function () {
+  var botView = SEC.bot[1], draw = render;
+  SEC.bot[1] = function () { return botView() + act(L("Ask by voice", "बोलकर पूछें"), "hear()"); };
+  render = function () { stopCam(); draw(); };
+})();
+/* ===== Posture: live overlay, spoken advice, shortcut ===== */
+var said = "";
+function drawPose(k) {
+  var c = document.getElementById("over"), v = document.getElementById("cam"); if (!c || !v) return;
+  c.width = v.videoWidth || 640; c.height = v.videoHeight || 480;
+  var g = c.getContext("2d"); g.clearRect(0, 0, c.width, c.height); if (!k) return;
+  g.strokeStyle = g.fillStyle = "#ffd60a"; g.lineWidth = 5;
+  g.beginPath(); g.moveTo(k[11].x * c.width, k[11].y * c.height); g.lineTo(k[12].x * c.width, k[12].y * c.height); g.stroke();
+  [7, 8, 11, 12].forEach(function (i) { g.beginPath(); g.arc(k[i].x * c.width, k[i].y * c.height, 8, 0, 7); g.fill(); });
+}
+(function () {
+  var write = say, draw = render, view = SEC.posture[1];
+  say = function (id, m) { write(id, m); if (id === "pmsg" && cam && m !== said) { said = m; speak(m); } };
+  SEC.posture[1] = function () { return view().replace(/<video[^>]*><\/video>/, function (v) { return '<div style="position:relative">' + v + '<canvas id="over" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;transform:scaleX(-1);pointer-events:none;margin:0"></canvas></div>'; }); };
+  render = function () {
+    said = ""; draw();
+    if (!state.screen && state.tab === "exercises") document.querySelector("#app .view h1").insertAdjacentHTML("afterend", '<button class="btn pri" style="margin-bottom:10px" onclick="openSec(\'posture\')">' + L("Check my posture with the camera", "कैमरे से मेरी मुद्रा जाँचें") + '</button>');
+  };
+})();
+/* ===== Posture fix: camera first, then model, with backup source ===== */
+var BASES = ["https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/", "https://unpkg.com/@mediapipe/pose@0.5.1675469404/"];
+function getModel(i, ok, fail) {
+  if (window.Pose) return ok(BASES[i] || BASES[0]);
+  if (i >= BASES.length) return fail();
+  var s = document.createElement("script"); s.src = BASES[i] + "pose.js";
+  s.onload = function () { ok(BASES[i]); };
+  s.onerror = function () { s.remove(); getModel(i + 1, ok, fail); };
+  document.head.appendChild(s);
+}
+startPosture = function () {
+  stopCam(); said = "";
+  if (!window.isSecureContext || !navigator.mediaDevices) return say("pmsg", L("This page is not allowed to use the camera. Open it in Chrome from an https link.", "इस पेज को कैमरे की अनुमति नहीं है। इसे https लिंक से Chrome में खोलें।"));
+  say("pmsg", L("Opening camera...", "कैमरा खुल रहा है..."));
+  navigator.mediaDevices.getUserMedia({ video: true }).then(function (st) {
+    var v = document.getElementById("cam"); if (!v) return st.getTracks().forEach(function (x) { x.stop(); });
+    cam = st; v.srcObject = st; v.play();
+    say("pmsg", L("Camera is on. Loading the posture model...", "कैमरा चालू है। मुद्रा मॉडल लोड हो रहा है..."));
+    var broken = function () { say("pmsg", L("Camera works, but the posture model could not run. Your network or this viewer may be blocking it. Try Chrome or another network.", "कैमरा चालू है, पर मुद्रा मॉडल नहीं चला। आपका नेटवर्क या यह व्यूअर उसे रोक रहा हो सकता है। Chrome या दूसरा नेटवर्क आज़माएँ।")); };
+    getModel(0, function (base) {
+      if (cam !== st) return;
+      var pose = new Pose({ locateFile: function (f) { return base + f; } });
+      pose.setOptions({ modelComplexity: 0 });
+      pose.onResults(function (r) {
+        var k = r.poseLandmarks; drawPose(k);
+        if (!k || k[11].visibility < .6 || k[12].visibility < .6) return say("pmsg", L("Sit facing the camera with both shoulders visible.", "कैमरे की ओर बैठें, दोनों कंधे दिखें।"));
+        var w = Math.abs(k[11].x - k[12].x), tilt = Math.abs(k[11].y - k[12].y) / w, head = Math.abs((k[7].x + k[8].x) / 2 - (k[11].x + k[12].x) / 2) / w;
+        say("pmsg", tilt > .12 ? L("Your shoulders look uneven. Relax and level them.", "कंधे ऊपर-नीचे लग रहे हैं। ढीला छोड़कर बराबर करें।") : head > .18 ? L("Your head is off to one side. Bring it to the centre.", "सिर एक ओर झुका है। बीच में लाएँ।") : L("Shoulders and head look level.", "कंधे और सिर सीधे लग रहे हैं।"));
+      });
+      (function loop() { if (cam !== st || !v.isConnected) return; pose.send({ image: v }).then(function () { setTimeout(loop, 200); }, broken); })();
+    }, broken);
+  }).catch(function (e) {
+    say("pmsg", e.name === "NotAllowedError" ? L("Camera was blocked. Allow it in your browser's site settings, then try again.", "कैमरा रोका गया है। ब्राउज़र की साइट सेटिंग में अनुमति दें, फिर कोशिश करें।") : L("Camera could not open. Close other apps using it. ", "कैमरा नहीं खुला। उसे इस्तेमाल कर रहे दूसरे ऐप बंद करें। ") + "(" + e.name + ")");
+  });
+};
+render();
+iconify();
+</script>
+</body>
+</html>
